@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kaumi Nethma</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kaumi Nethma, full-stack software engineer in Moratuwa, Sri Lanka.">
+<style>
+@font-face{font-family:'Funnel Display';font-weight:300 800;src:url(../public/fonts/funnel-display.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Funnel Sans';font-weight:300 800;src:url(../public/fonts/funnel-sans.woff2) format('woff2');font-display:swap}
+body{margin:0;background:#020404}a{color:inherit;text-decoration:none}p,h1,h2,h3{margin:0}
+.Emerald{--g:#020907;--s:#041A14;--d:#06402F;--v:#0E9464;--l:#B9F5DC}.Garnet{--g:#090205;--s:#21030D;--d:#560820;--v:#C0143F;--l:#FFC4BE}.Midnight{--g:#04030C;--s:#0F0730;--d:#28127A;--v:#5A32D6;--l:#D3CBFF}
+.Emerald .turn{background-image:url(../public/glass/emerald-ring-frames.webp)}.Emerald .macro{background-image:url(../public/glass/emerald-ring-closeup.webp)}.Emerald .full{background-image:url(../public/glass/emerald-ring-full.webp)}
+.Garnet .turn{background-image:url(../public/glass/garnet-ring-frames.webp)}.Garnet .macro{background-image:url(../public/glass/garnet-ring-closeup.webp)}.Garnet .full{background-image:url(../public/glass/garnet-ring-full.webp)}
+.Midnight .turn{background-image:url(../public/glass/midnight-ring-frames.webp)}.Midnight .macro{background-image:url(../public/glass/midnight-ring-closeup.webp)}.Midnight .full{background-image:url(../public/glass/midnight-ring-full.webp)}
+.Emerald .std{background-image:url(../public/glass/emerald-portrait.webp)}.Garnet .std{background-image:url(../public/glass/garnet-portrait.webp)}.Midnight .std{background-image:url(../public/glass/midnight-portrait.webp)}
+.std{-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%);background-size:contain;background-repeat:no-repeat;background-position:50% 100%}.bust:has(img) .std{display:none}
+.turn{background-size:400% 400%}.macro{background-size:cover;background-position:100% 50%}.full{background-size:contain;background-repeat:no-repeat;background-position:50% 50%}
+.w{max-width:1440px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,4.4vw,56px)}
+h1,h2,h3,.dis{font-family:'Funnel Display',sans-serif}
+h2{font-weight:700;font-size:clamp(52px,9.4vw,136px);line-height:.94;letter-spacing:-.03em}h3{font-weight:600;letter-spacing:-.018em}
+.sheet{position:sticky;box-sizing:border-box;border-radius:56px 56px 0 0;margin-top:-56px;padding:128px 0 163px;overflow:hidden}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 42%,rgba(0,0,0,.18));backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.45)}
+.bar{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.04) 50%),rgba(0,0,0,.62);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn{min-height:60px;box-sizing:border-box;padding:0 32px;border-radius:30px;border:0;display:inline-flex;align-items:center;font:600 19px 'Funnel Sans',sans-serif;cursor:pointer}
+.row{transition:opacity .3s}.rows:hover .row{opacity:.35}.rows .row:hover{opacity:1}
+a:focus-visible,button:focus-visible{outline:3px solid #FFFFFF;outline-offset:4px}
+.link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.link:hover{color:var(--l)}
+@media(max-width:860px){.sheet{padding:88px 0 136px;border-radius:36px 36px 0 0}.nm{font-size:23.5vw!important;white-space:normal!important}.g2{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}.opt{display:none!important}.bust{width:92vw!important;margin-left:-46vw!important;height:530px!important;bottom:236px!important}.slot{padding-top:236px!important}.ring{width:152vw!important;left:-26vw!important;margin-left:0!important;top:26px!important}.hero{min-height:844px!important}}
+@media (prefers-reduced-motion:reduce){.row{transition:none}}
+
+</style>
+</head>
+<body>
+<div id="site" class="Emerald" style="width:100%;overflow-x:clip;background:var(--g);color:#fff;font:21px/1.5 'Funnel Sans',sans-serif">
+
+<nav aria-label="Sections" class="bar" style="position: sticky; top: 18px; z-index: 50; width: max-content; max-width: calc(100% - 32px); height: 58px; margin: 0 auto -76px; box-sizing: border-box; padding: 0 12px; border-radius: 29px; display: flex; align-items: center; font-size: 18px; font-weight: 500; transform: translateY(18px)">
+  <a href="#about" style="padding: 0 17px; line-height: 44px">About</a><a class="opt" href="#experience" style="padding: 0 17px; line-height: 44px">Experience</a><a class="opt" href="#skills" style="padding: 0 17px; line-height: 44px">Skills</a><a href="#projects" style="padding: 0 17px; line-height: 44px">Projects</a><a class="opt" href="#education" style="padding: 0 17px; line-height: 44px">Education</a><a href="#contact" style="padding: 0 17px; line-height: 44px">Contact</a>
+</nav>
+
+<header id="top" class="hero" style="position:sticky;top:0;z-index:0;min-height:800px;box-sizing:border-box;overflow:hidden;display:flex;align-items:flex-end;background:var(--g)">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(760px 560px at 56% 46%, var(--d), transparent 72%)"></div>
+  <div class="turn ring" role="img" aria-label="A twisted ring of dark glass, a Möbius strip, behind the portrait" style="position:absolute;left:50%;top:-96px;width:960px;aspect-ratio:1;margin-left:-345px;background-position:0% 0%"></div>
+  <div class="bust" style="position: absolute; left: 50%; bottom: 0; width: 626px; height: 720px; margin-left: -176px">
+    <div class="std" role="img" aria-label="Stand-in portrait bust, to be replaced with a photo of Kaumi" style="position: absolute; inset: 0"></div>
+    <div class="slot" data-picture-slot="contain" style="position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; display: flex; align-items: flex-start; justify-content: center; padding-top: 366px; background: rgba(255,255,255,.004); color: #FFFFFF; font-size: 18px; font-weight: 600">Your photo here</div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(transparent, var(--g) 82%)"></div>
+  <div class="w" style="position: relative; width: 100%; padding-bottom: 92px">
+    <h1 class="nm" style="font-weight: 700; font-size: min(12.9vw, 188px); line-height: .86; letter-spacing: -.03em; white-space: nowrap">Kaumi Nethma</h1>
+    <div style="margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px">
+      <p style="font-size: 24px; line-height: 1.35">Full-stack software engineer in Moratuwa, Sri Lanka</p>
+      <a class="btn" href="#contact" style="background: #FFFFFF; color: var(--g)">Contact me</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="sheet" style="z-index: 1; background: var(--s);">
+  <div class="w">
+    <h2>About</h2>
+    <p class="dis" style="margin-top: 64px; font-size: clamp(30px, 4.5vw, 64px); line-height: 1.14; letter-spacing: -.03em; font-weight: 500"><span class="wd">I'm </span><span class="wd">a </span><span class="wd">software </span><span class="wd">engineer </span><span class="wd">who </span><span class="wd">builds </span><span class="wd">full-stack </span><span class="wd">web </span><span class="wd">applications </span><span class="wd">through </span><span class="wd">the </span><span class="wd">whole </span><span class="wd">development </span><span class="wd">life </span><span class="wd">cycle. </span><span class="wd">I </span><span class="wd">turn </span><span class="wd">what </span><span class="wd">clients </span><span class="wd">need </span><span class="wd">into </span><span class="wd">working </span><span class="wd">software, </span><span class="wd">with </span><span class="wd">a </span><span class="wd">solid </span><span class="wd">grounding </span><span class="wd">in </span><span class="wd">databases, </span><span class="wd">APIs </span><span class="wd">and </span><span class="wd">Agile </span><span class="wd">teamwork. </span></p>
+    <div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center"><a class="btn" href="#" style="background: #FFFFFF; color: var(--g)">Download my CV</a><p style="font-size: 24px">I'm available to start now.</p></div>
+  </div>
+</section>
+
+<section id="experience" class="sheet" style="z-index: 2; background: var(--g);">
+  <div class="w">
+    <h2>Experience</h2>
+    <div class="g2" style="margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 64px; align-items: start">
+      <div><h3 style="font-size: clamp(34px, 3.8vw, 54px); line-height: 1.05">Genesis IT Labs</h3><p style="margin-top: 16px; font-size: 24px; line-height: 1.4">Software engineer intern<br>April 2025 to April 2026</p></div>
+      <p style="font-size: 26px; line-height: 1.42">I spent a year as a full-stack engineer on four client products, talking directly with local and international clients and turning what they asked for into working features.</p>
+    </div>
+    <div class="rows" style="margin-top: 80px">
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 64px; padding: 38px 0; border-top: 1px solid rgba(255,255,255,.24)"><h3 style="font-size: clamp(27px, 2.8vw, 40px); line-height: 1.1">Workforce compliance</h3><p style="font-size: 22px; line-height: 1.5">Built core modules of a PHP and MySQL platform: certificates, vehicle compliance, expiry alerts and reporting.</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 64px; padding: 38px 0; border-top: 1px solid rgba(255,255,255,.24)"><h3 style="font-size: clamp(27px, 2.8vw, 40px); line-height: 1.1">Production tracking</h3><p style="font-size: 22px; line-height: 1.5">Extended the system with dashboards, detailed reports and an integration with Xero accounting.</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 64px; padding: 38px 0; border-top: 1px solid rgba(255,255,255,.24)"><h3 style="font-size: clamp(27px, 2.8vw, 40px); line-height: 1.1">Bank inventory approvals</h3><p style="font-size: 22px; line-height: 1.5">Built part of the workflow that sends stock to stores and branches after a manager approves it.</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 64px; padding: 38px 0; border-top: 1px solid rgba(255,255,255,.24)"><h3 style="font-size: clamp(27px, 2.8vw, 40px); line-height: 1.1">From request to release</h3><p style="font-size: 22px; line-height: 1.5">Gathered requirements, wrote technical specifications, ran manual test cases, and worked in Agile sprints with code reviews and pull requests.</p></div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sheet" style="z-index: 3; background: var(--d);">
+  <div class="w">
+    <h2>Skills</h2>
+    <div class="rows" style="margin-top: 72px">
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Languages</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">JavaScript, TypeScript, Python, Java, PHP, C</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Frontend</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">React, React Native, Angular, HTML5, CSS3, Bootstrap, UI/UX design</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Backend</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">Node.js, Express.js, Laravel, REST APIs, microservices</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Databases</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">MySQL, MSSQL, MongoDB, database design</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Cloud and tools</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">AWS, Docker, Git, Jira</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Data and machine learning</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">Scikit-learn, Statsmodels, XGBoost, Random Forest, GeoPandas</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Enterprise platforms</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">Salesforce, Boomi</p></div>
+      
+        <div class="row g2" style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 48px; align-items: baseline; padding: 28px 0; border-top: 1px solid rgba(255,255,255,.3)"><h3 style="font-size: 23px; letter-spacing: -.01em">Ways of working</h3><p class="dis" style="font-size: clamp(26px, 2.9vw, 42px); line-height: 1.2; letter-spacing: -.025em; font-weight: 500">Agile and Scrum, SDLC, object-oriented programming</p></div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="sheet" style="z-index: 4; background: var(--g);">
+  <div class="macro" aria-hidden="true" style="position: absolute; inset: 0"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, var(--g) 34%, transparent 62%)"></div>
+  <div class="w" style="position: relative">
+    <h2>Projects</h2>
+    <div class="g2" style="margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px 64px; align-items: stretch">
+      <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 6px">
+        <button aria-pressed="true" style="border:0;background:none;padding:10px 0;margin:0;text-align:left;cursor:pointer;color:#FFFFFF;font:600 clamp(36px,4.4vw,64px)/1.04 'Funnel Display',sans-serif;letter-spacing:-.028em;transition:color .25s">Dengue prediction</button><button aria-pressed="false" style="border:0;background:none;padding:10px 0;margin:0;text-align:left;cursor:pointer;color:rgba(255,255,255,.62);font:600 clamp(36px,4.4vw,64px)/1.04 'Funnel Display',sans-serif;letter-spacing:-.028em;transition:color .25s">Artista</button><button aria-pressed="false" style="border:0;background:none;padding:10px 0;margin:0;text-align:left;cursor:pointer;color:rgba(255,255,255,.62);font:600 clamp(36px,4.4vw,64px)/1.04 'Funnel Display',sans-serif;letter-spacing:-.028em;transition:color .25s">Food delivery</button><button aria-pressed="false" style="border:0;background:none;padding:10px 0;margin:0;text-align:left;cursor:pointer;color:rgba(255,255,255,.62);font:600 clamp(36px,4.4vw,64px)/1.04 'Funnel Display',sans-serif;letter-spacing:-.028em;transition:color .25s">Cafe management</button><button aria-pressed="false" style="border:0;background:none;padding:10px 0;margin:0;text-align:left;cursor:pointer;color:rgba(255,255,255,.62);font:600 clamp(36px,4.4vw,64px)/1.04 'Funnel Display',sans-serif;letter-spacing:-.028em;transition:color .25s">Blue Aqua</button>
+      </div>
+      <div class="glass" style="border-radius: 40px; box-sizing: border-box; min-height: 480px; padding: clamp(28px, 3.6vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+        <div><p style="font-size: 20px; font-weight: 600">Final-year research, 2026. Developer and researcher</p><p class="dis" style="margin-top: 20px; font-size: clamp(25px, 2.5vw, 35px); line-height: 1.24; letter-spacing: -.02em; font-weight: 500">A two-stage machine learning model that finds rare dengue outbreak weeks and turns them into clear alerts. It raised alert recall from 37.5% to 62.5%.</p></div>
+        <div><p style="font-size: 20px">Python, Scikit-learn, Statsmodels, XGBoost, GeoPandas, React</p><a class="btn" href="https://github.com/CodexonB21/Dengue_Risk_Prediction_Framework" style="margin-top: 24px; background: #FFFFFF; color: var(--g)">See the code</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="sheet" style="z-index: 5; background: var(--s);">
+  <div class="w">
+    <h2>Education</h2>
+    <div class="g2" style="margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px 64px">
+      <div><h3 style="font-size: clamp(34px, 4.2vw, 60px); line-height: 1.04">University of Moratuwa</h3><p style="margin-top: 22px; font-size: 25px; line-height: 1.45">BSc (Hons) in Information Technology<br>Upper Second Class Honours, CGPA 3.50 out of 4.00<br>2022 to 2026</p></div>
+      <div><h3 style="font-size: clamp(28px, 2.9vw, 42px); line-height: 1.1">President's College, Embilipitiya</h3><p style="margin-top: 22px; font-size: 22px; line-height: 1.5">G.C.E. Advanced Level in Biological Science<br>G.C.E. Ordinary Level, 9 A's<br>2010 to 2019</p></div>
+    </div>
+    <div class="g2" style="margin-top: 112px; padding-top: 56px; border-top: 1px solid rgba(255,255,255,.24); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 64px">
+      <h3 style="font-size: clamp(32px, 4.2vw, 60px); line-height: 1.04">Published with IEEE in 2024</h3>
+      <div><p style="font-size: 25px; line-height: 1.42">“Artista – Digital Art Marketplace”, 9th International Conference on Information Technology Research (ICITR). I'm one of seven authors.</p><a class="link" href="https://doi.org/10.1109/ICITR64794.2024.10857770" style="margin-top: 20px; min-height: 44px; display: inline-flex; align-items: center; font-size: 22px; font-weight: 600">Read the paper</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" class="sheet" style="z-index: 6; background: var(--d);">
+  <div class="w">
+    <h2>Achievements</h2>
+    <p style="margin-top: 72px; font-size: 24px">Hackathons and coding competitions I took part in</p>
+    <p class="dis" style="margin-top: 18px; font-size: clamp(34px, 5.3vw, 76px); line-height: 1.1; letter-spacing: -.025em; font-weight: 600">HackX 8.0, PearlHack 2.0, BrainStorm'24, SheCoderess, ACES Coders v11.0</p>
+    <div style="margin-top: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 56px; font-size: 25px; line-height: 1.4">
+      <p>School prefect and leader of the debate team</p><p>Winner of several English Day competitions</p><p>Active member of the Rotaract and Leo clubs at the University of Moratuwa</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="sheet" style="z-index: 7; background: var(--g); min-height: 800px; display: flex; align-items: center; padding-bottom: 128px;">
+  <div class="full" aria-hidden="true" style="position: absolute; left: 50%; top: 0; width: max(1180px, 92vw); height: 100%; transform: translateX(-34%)"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, var(--g) 18%, transparent 74%)"></div>
+  <div class="w" style="position: relative; width: 100%">
+    <h2 style="font-size: clamp(64px, 12.4vw, 180px)">Write<br>to me</h2>
+    <p class="dis" style="margin-top: 48px; font-size: clamp(25px, 3.1vw, 44px); letter-spacing: -.025em; font-weight: 500">kauminethma@gmail.com</p>
+    <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px">
+      <button class="btn" style="background: #FFFFFF; color: var(--g)">Copy my email</button>
+      <a class="btn glass" href="https://linkedin.com/in/kauminethma">LinkedIn</a>
+      <a class="btn glass" href="https://github.com/Nethma777">GitHub</a>
+    </div>
+    <p style="margin-top: 32px; font-size: 20px">References are available on request.</p>
+  </div>
+</footer>
+</div>
+<script>
+{
+const root = document.getElementById('site'), $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const sheets = [...root.children].filter((e) => e.id), words = $$('.wd'), ring = $('.ring');
+const projects = [
+ {
+  "name": "Dengue prediction",
+  "meta": "Final-year research, 2026. Developer and researcher",
+  "text": "A two-stage machine learning model that finds rare dengue outbreak weeks and turns them into clear alerts. It raised alert recall from 37.5% to 62.5%.",
+  "tech": "Python, Scikit-learn, Statsmodels, XGBoost, GeoPandas, React",
+  "url": "https://github.com/CodexonB21/Dengue_Risk_Prediction_Framework"
+ },
+ {
+  "name": "Artista",
+  "meta": "Team project, 2023 to 2024. Full-stack developer",
+  "text": "An online marketplace where 2D and 3D artists sell their work straight to customers, with a full admin panel behind it.",
+  "tech": "Angular, Node.js, MySQL, Firebase, AWS",
+  "url": "https://github.com/orgs/Cloud-5/repositories"
+ },
+ {
+  "name": "Food delivery",
+  "meta": "Team project, 2026, in progress. Full-stack developer",
+  "text": "Food ordering and delivery built as three services for customers, delivery and admins, with a React Native mobile app.",
+  "tech": "React Native, React, Node.js, MySQL, Nx, Docker",
+  "url": "https://github.com/RC-Software-Solution"
+ },
+ {
+  "name": "Cafe management",
+  "meta": "Solo project, 2024",
+  "text": "An admin dashboard for a cafe's products and orders, with categories, user permissions and real-time monitoring.",
+  "tech": "Angular, Node.js, MySQL",
+  "url": "https://github.com/Nethma777/Cafe-Management-System/tree/Dev"
+ },
+ {
+  "name": "Blue Aqua",
+  "meta": "Team project, 2022 to 2023",
+  "text": "A working prototype that tests and purifies drinking water, selected for the EXMO Exhibition.",
+  "tech": "Arduino, embedded systems",
+  "url": "https://github.com/Rasindu99/BLUEAQUA"
+ }
+];
+
+// The glass ring: 16 pre-rendered views in one image
+let frame = 7;
+const turn = (f) => { f = Math.max(0, Math.min(15, f)); if (f === frame) return; frame = f; ring.style.backgroundPosition = (f % 4) * 100 / 3 + '% ' + Math.floor(f / 4) * 100 / 3 + '%'; };
+root.addEventListener('pointermove', (e) => { if (!still.matches) turn(Math.round(e.clientX / innerWidth * 15)); });
+
+// Each section stays in place while the next one slides over it
+let queued = 0;
+const lay = () => {
+  queued = 0;
+  const H = innerHeight, move = !still.matches;
+  sheets.forEach((e, i) => {
+    e.style.top = Math.min(0, H - e.offsetHeight) + 'px';
+    const next = sheets[i + 1], inner = e.lastElementChild; if (!next) return;
+    const k = move ? Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / H)) : 0;
+    inner.style.transform = k ? `translateY(${-70 * k}px) scale(${1 - 0.06 * k})` : '';
+    inner.style.opacity = k ? 1 - 0.75 * k : '';
+  });
+  // The About text lights up word by word
+  const r = words[0].parentElement.getBoundingClientRect(), q = move ? (H * 0.86 - r.top) / (H * 0.36 + r.height * 0.7) : 2;
+  words.forEach((w, i) => { w.style.opacity = Math.min(1, Math.max(0.2, (q * (words.length + 6) - i) / 6)); });
+};
+const onMove = () => { if (!queued) queued = requestAnimationFrame(lay); };
+addEventListener('scroll', onMove, { passive: true }); addEventListener('resize', onMove); lay(); document.fonts.ready.then(lay);
+
+// Menu links
+root.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault();
+  const i = sheets.findIndex((s) => '#' + s.id === a.getAttribute('href')); if (i < 0) return;
+  scrollTo({ top: sheets.slice(0, i).reduce((y, s) => y + s.offsetHeight - parseFloat(getComputedStyle(sheets[1]).borderTopLeftRadius), 0), behavior: still.matches ? 'auto' : 'smooth' });
+});
+
+// Projects
+const tabs = $$('#projects button'), panel = $('#projects .glass'), [meta, text, tech] = panel.querySelectorAll('p'), code = panel.querySelector('a');
+tabs.forEach((b, i) => b.addEventListener('click', () => {
+  tabs.forEach((t) => { t.style.color = t === b ? '#FFFFFF' : 'rgba(255,255,255,.62)'; t.setAttribute('aria-pressed', t === b); });
+  const p = projects[i]; meta.textContent = p.meta; text.textContent = p.text; tech.textContent = p.tech; code.href = p.url; onMove();
+}));
+
+// Contact
+const copy = $('#contact button');
+copy.addEventListener('click', () => navigator.clipboard.writeText('kauminethma@gmail.com').then(() => { copy.textContent = 'Email copied'; setTimeout(() => { copy.textContent = 'Copy my email'; }, 2000); }).catch(() => {}));
+
+// Colour: add #garnet or #midnight to the address
+const paint = () => { root.className = { '#garnet': 'Garnet', '#midnight': 'Midnight' }[location.hash] || 'Emerald'; };
+addEventListener('hashchange', paint); paint();
+}
+</script>
+</body>
+</html>

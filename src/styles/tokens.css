@@ -1,0 +1,29 @@
+/* g ground, s dark sheet, d deep sheet, v vivid, l light (link hover only) */
+[data-theme='emerald'] {
+  --g: #020907;
+  --s: #041a14;
+  --d: #06402f;
+  --v: #0e9464;
+  --l: #b9f5dc;
+}
+
+[data-theme='garnet'] {
+  --g: #090205;
+  --s: #21030d;
+  --d: #560820;
+  --v: #c0143f;
+  --l: #ffc4be;
+}
+
+[data-theme='midnight'] {
+  --g: #04030c;
+  --s: #0f0730;
+  --d: #28127a;
+  --v: #5a32d6;
+  --l: #d3cbff;
+}
+
+:root {
+  --display: 'Funnel Display', sans-serif;
+  --sans: 'Funnel Sans', sans-serif;
+}

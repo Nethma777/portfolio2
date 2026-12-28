@@ -1,14 +1,27 @@
+import { useCallback, useState } from 'react';
 import { menu } from '../content';
+import { useScrollFrame } from '../scroll';
 import styles from './Nav.module.css';
 
+// The current section is the last one whose top has passed the middle of the screen.
+function findCurrentSection() {
+  const sections = [...document.querySelectorAll('main > [id]')];
+  return sections.findLast((section) => section.getBoundingClientRect().top <= innerHeight / 2)?.id;
+}
+
 export default function Nav() {
+  const [current, setCurrent] = useState<string | undefined>('about');
+  useScrollFrame(useCallback(() => setCurrent(findCurrentSection()), []));
+
   return (
-    <nav aria-label="Sections" className={styles.bar}>
-      {menu.map((item) => (
-        <a key={item.id} href={`#${item.id}`} className={item.onPhone ? undefined : styles.wideOnly}>
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <div className={styles.holder}>
+      <nav aria-label="Sections" className={styles.bar}>
+        {menu.map((item) => (
+          <a key={item.id} href={`#${item.id}`} aria-current={item.id === current ? 'true' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
   );
 }

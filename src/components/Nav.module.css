@@ -1,35 +1,78 @@
-/* The negative margin lets the hero start behind the bar */
-.bar {
+/* The holder has no height, so the first section starts behind the bar */
+.holder {
   position: sticky;
-  top: 18px;
+  top: 0;
   z-index: 50;
+  height: 0;
+}
+
+/* The last background layer keeps the links readable over bright headings */
+.bar {
+  position: relative;
+  top: var(--menu-top);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   box-sizing: border-box;
-  width: max-content;
-  max-width: calc(100% - 32px);
-  height: 58px;
-  margin: 0 auto -76px;
-  padding: 0 12px;
-  border-radius: 29px;
-  font-size: 18px;
-  font-weight: 500;
-  transform: translateY(18px);
-  background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04) 50%), rgba(0, 0, 0, 0.62);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
+  width: clamp(620px, 44vw, 799px);
+  height: calc(var(--menu-bottom) - var(--menu-top));
+  margin: 0 auto;
+  padding: 0 1.9em 0 1.35em;
+  border: 1px solid #bcf7d26b;
+  border-radius: 100px;
+  background: linear-gradient(165deg, #10352975, #001712a8), #010d0c99;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    inset 0 1px 1px #fff4,
+    inset 0 -3px 12px #62f5a21c;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #f6faf8;
+  font: var(--menu-text) / 1.36 Arial, sans-serif;
 }
 
 .bar a {
-  padding: 0 17px;
-  line-height: 44px;
+  position: relative;
 }
 
-@media (max-width: 860px) {
-  .bar .wideOnly {
-    display: none;
+/* The first link keeps room for its pill, as in the design */
+.bar a:first-child {
+  margin: 0 calc(1.2em + 1px);
+}
+
+/* The pill behind each link. It never moves the text, and it is only drawn for
+   the current section, but it always makes the link easier to tap. */
+.bar a::before {
+  content: '';
+  position: absolute;
+  inset: calc(-0.26em - 1px) calc(-1.2em - 1px);
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: 100px;
+}
+
+.bar a[aria-current]::before {
+  border-color: #bcf7d26b;
+  background: linear-gradient(160deg, #52896c77, #07261bcc 56%, #87e8a755);
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    inset 0 -2px 10px #92ffb950;
+}
+
+.bar a:hover {
+  color: #bbf8d9;
+}
+
+@media (max-width: 1000px) {
+  .bar {
+    width: 94%;
+    padding: 0 0.9em;
+  }
+
+  .bar a:first-child {
+    margin: 0 calc(0.6em + 1px);
+  }
+
+  .bar a::before {
+    inset: calc(-0.35em - 1px) calc(-0.6em - 1px);
   }
 }

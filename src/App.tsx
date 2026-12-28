@@ -5,7 +5,6 @@ import Achievements from './sections/Achievements';
 import Contact from './sections/Contact';
 import Education from './sections/Education';
 import Experience from './sections/Experience';
-import Hero from './sections/Hero';
 import Projects from './sections/Projects';
 import Skills from './sections/Skills';
 import { useSlidingSheets } from './scroll';
@@ -18,7 +17,6 @@ export default function App() {
     <div className="site">
       <Nav />
       <main ref={main}>
-        <Hero />
         <About />
         <Experience />
         <Skills />

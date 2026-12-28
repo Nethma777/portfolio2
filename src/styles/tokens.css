@@ -27,3 +27,18 @@
   --display: 'Funnel Display', sans-serif;
   --sans: 'Funnel Sans', sans-serif;
 }
+
+/* The menu bar's size. About uses it to start its text below the bar on phones. */
+:root {
+  --menu-text: clamp(14px, 1.04vw, 18.9px);
+  --menu-top: clamp(18px, 2vw, 36px);
+  --menu-bottom: calc(var(--menu-top) + 2.84 * var(--menu-text) + 4px);
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --menu-text: clamp(10px, 2.65vw, 16px);
+    --menu-top: 18px;
+    --menu-bottom: calc(18px + 3.26 * var(--menu-text) + 4px);
+  }
+}

@@ -4,7 +4,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 export const prefersStill = () => reducedMotion.matches;
 
 // How far down the screen the menu bar reaches, in pixels
-const menuBottom = 94;
+const menuBottom = () => document.querySelector('nav')!.getBoundingClientRect().bottom;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -77,7 +77,7 @@ function scrollToSection(main: HTMLElement, id: string) {
   if (!sheet) return;
   // Stop with the section's heading 16px below the menu.
   const headingTop = sheet.start + parseFloat(getComputedStyle(sheet.element).paddingTop);
-  scrollTo({ top: headingTop - menuBottom - 16, behavior: prefersStill() ? 'auto' : 'smooth' });
+  scrollTo({ top: headingTop - menuBottom() - 16, behavior: prefersStill() ? 'auto' : 'smooth' });
   // Pressing Tab next continues from the section, not from the menu.
   sheet.element.tabIndex = -1;
   sheet.element.focus({ preventScroll: true });
@@ -92,7 +92,7 @@ function showFocused(main: HTMLElement, focused: HTMLElement) {
   const { element, start, stuckAt } = sheets[i];
   const box = focused.getBoundingClientRect();
   const nextTop = sheets[i + 1]?.element.getBoundingClientRect().top ?? innerHeight;
-  if (box.top > menuBottom && box.bottom < Math.min(nextTop, innerHeight)) return;
+  if (box.top > menuBottom() && box.bottom < Math.min(nextTop, innerHeight)) return;
 
   const position = start + box.top - element.getBoundingClientRect().top;
   scrollTo({ top: Math.min(stuckAt, position - innerHeight * 0.4) });

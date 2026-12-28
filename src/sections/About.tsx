@@ -1,21 +1,58 @@
-import Sheet from '../components/Sheet';
-import WordReveal from '../components/WordReveal';
-import { about, cv } from '../content';
+import Artwork from '../components/Artwork';
+import Icon from '../components/Icon';
+import { about, cv, links } from '../content';
 import styles from './About.module.css';
 
+// The opening screen. The artwork adds the 3D rings and symbols by itself.
 export default function About() {
   return (
-    <Sheet id="about" color="dark">
-      <h2>{about.title}</h2>
-      <WordReveal className={`display ${styles.text}`} text={about.text} />
-      <div className={styles.actions}>
-        {cv.ready && (
-          <a className="button primary" href={cv.href} download>
-            {cv.label}
-          </a>
-        )}
-        <p className={styles.availability}>{about.availability}</p>
+    <header id="about" className={styles.about}>
+      <div className={styles.frame}>
+        <div className={styles.layout}>
+          <div className={styles.copy}>
+            <p className={styles.status}>
+              <span className={styles.dot} />
+              {about.availability}
+            </p>
+            <h1 className={styles.name}>{about.name}</h1>
+            <p className={styles.role}>{about.role}</p>
+            <p className={styles.text}>{about.text}</p>
+            <p className={styles.status}>
+              <Icon name="pin" />
+              {about.location}
+            </p>
+            <ul className={styles.highlights}>
+              {about.highlights.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  {item.text}
+                </li>
+              ))}
+            </ul>
+            <div className={styles.actions}>
+              <a className={`${styles.button} ${styles.bright}`} href="#contact">
+                {about.button}
+                <Icon name="arrow" />
+              </a>
+              {cv.ready && (
+                <a className={styles.button} href={cv.href} download>
+                  {cv.label}
+                  <Icon name="download" />
+                </a>
+              )}
+            </div>
+            <div className={styles.social}>
+              <a href={links.github} aria-label="GitHub">
+                <Icon name="github" />
+              </a>
+              <a href={links.linkedin} aria-label="LinkedIn">
+                <Icon name="linkedin" />
+              </a>
+            </div>
+          </div>
+          <Artwork className={styles.artwork} src={about.artwork} alt={about.artworkAlt} />
+        </div>
       </div>
-    </Sheet>
+    </header>
   );
 }

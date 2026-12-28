@@ -1,0 +1,20 @@
+.artwork {
+  aspect-ratio: 1448 / 1086;
+  transform-origin: 50% 100%;
+}
+
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Sits exactly on top of the picture and appears once it is ready */
+.artwork canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}

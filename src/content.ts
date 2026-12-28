@@ -8,32 +8,36 @@ export const page = {
   shareImageAlt: 'Kaumi Nethma, full-stack software engineer, in front of a ring of dark green glass',
 };
 
-// Switches: add the file to public/, then change `ready` to true.
-export const photo = { ready: false, src: '/me.png', alt: 'Kaumi Nethma' };
-export const cv = { ready: false, href: '/Kaumi-Nethma-CV.pdf', label: 'Download my CV' };
+// Switch: add the file to public/, then change `ready` to true.
+export const cv = { ready: false, href: '/Kaumi-Nethma-CV.pdf', label: 'Download CV' };
 
-// `onPhone: false` hides a link on small screens, where the menu has less room.
-export const menu = [
-  { id: 'about', label: 'About', onPhone: true },
-  { id: 'experience', label: 'Experience', onPhone: false },
-  { id: 'skills', label: 'Skills', onPhone: false },
-  { id: 'projects', label: 'Projects', onPhone: true },
-  { id: 'education', label: 'Education', onPhone: false },
-  { id: 'contact', label: 'Contact', onPhone: true },
-];
-
-export const hero = {
-  name: 'Kaumi Nethma',
-  role: 'Full-stack software engineer in Moratuwa, Sri Lanka',
-  button: 'Contact me',
-  ringAlt: 'A twisted ring of dark glass, a Möbius strip, behind the portrait',
-  portraitAlt: 'A dark glass portrait bust',
+export const links = {
+  github: 'https://github.com/Nethma777',
+  linkedin: 'https://linkedin.com/in/kauminethma',
 };
 
+export const menu = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+];
+
 export const about = {
-  title: 'About',
-  text: "I'm a software engineer who builds full-stack web applications through the whole development life cycle. I turn what clients need into working software, with a solid grounding in databases, APIs and Agile teamwork.",
-  availability: "I'm available to start now.",
+  availability: 'Available for work',
+  name: 'Kaumi Nethma',
+  role: 'Full-stack Software Engineer',
+  text: 'I’ve spent over a year building web applications across university projects and client work.',
+  location: 'Moratuwa, Sri Lanka',
+  highlights: [
+    { title: 'Local & global', text: 'Client collaboration' },
+    { title: 'IEEE', text: 'Published research' },
+  ],
+  button: 'Contact me',
+  artwork: '/kaumi.webp',
+  artworkAlt: 'Jade sculpture of Kaumi working on a laptop surrounded by glass orbits',
 };
 
 export const experience = {
@@ -161,8 +165,8 @@ export const contact = {
   copy: 'Copy my email',
   copied: 'Email copied',
   links: [
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/kauminethma' },
-    { label: 'GitHub', url: 'https://github.com/Nethma777' },
+    { label: 'LinkedIn', url: links.linkedin },
+    { label: 'GitHub', url: links.github },
   ],
   references: 'References are available on request.',
 };

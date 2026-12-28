@@ -1,19 +1,227 @@
-.text {
-  margin-top: 64px;
-  font-size: clamp(30px, 4.5vw, 64px);
+.about {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background: #010d0c;
+  color: #f6faf8;
+  font-family: Arial, sans-serif;
+}
+
+/* cqw below means "1% of this frame's width", so everything scales together */
+.frame {
+  container-type: inline-size;
+  max-width: 1816px;
+  margin: 0 auto;
+}
+
+/* The next section covers the bottom 56px, so that much is added to the height.
+   --spare is the height left over on tall screens. */
+.layout {
+  --covered: 56px;
+  --spare: max(0px, 100svh - 52cqw - var(--covered));
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: max(52cqw + var(--covered), 100svh);
+  padding: calc(9cqw + var(--spare) / 2) 0 calc(2cqw + var(--covered)) 6.6cqw;
+  font-size: max(16px, 1.36cqw);
+  line-height: 1.36;
+}
+
+/* The mask fades the left and top edges into the background */
+.artwork {
+  position: absolute;
+  right: 0;
+  bottom: var(--covered);
+  z-index: -1;
+  width: 65%;
+  mask-image: linear-gradient(to right, transparent, #000 6%), linear-gradient(transparent, #000 4%);
+  mask-composite: intersect;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.86em;
+}
+
+.dot {
+  width: 0.54em;
+  height: 0.54em;
+  border-radius: 50%;
+  background: #a6ffdb;
+  box-shadow: 0 0 14px #57ffc477;
+  animation: glow 2.8s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 6px 3px #57ffc466;
+    opacity: 0.65;
+  }
+}
+
+.name {
+  margin: 0.2em 0 0.08em;
+  font-family: inherit;
+  font-size: 2.52em;
   font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.034em;
+}
+
+.role {
+  color: #bbf8d9;
+  font-size: 1.22em;
+}
+
+.text {
+  max-width: 18em;
+  margin: 0.7em 0 1em;
+}
+
+.highlights {
+  display: flex;
+  align-items: center;
+  margin: 1.52em 0 2em;
+  padding: 0;
+  font-size: 0.81em;
+  list-style: none;
+}
+
+.highlights strong {
+  display: block;
+  margin-bottom: 0.12em;
+  color: #bbf8d9;
+  font-size: 1.55em;
+}
+
+.highlights li + li {
+  margin-left: 1.65em;
+  padding-left: 1.65em;
+  border-left: 1px solid #ffffff69;
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 20px 40px;
-  margin-top: 72px;
+  gap: 0.65em;
 }
 
-.availability {
-  font-size: 24px;
+.button {
+  display: flex;
+  align-items: center;
+  gap: 0.44em;
+  padding: 0.64em 1.38em;
+  border: 1px solid #bcf7d26b;
+  border-radius: 100px;
+  background: linear-gradient(165deg, #10352975, #001712a8);
+  box-shadow:
+    inset 0 1px 1px #fff4,
+    inset 0 -3px 12px #62f5a21c;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 0.91em;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    filter 0.25s;
+}
+
+.bright {
+  background: linear-gradient(160deg, #52896c77, #07261bcc 56%, #87e8a755);
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    inset 0 -2px 10px #92ffb950;
+}
+
+.button:hover {
+  border-color: #bcf7d2;
+  filter: brightness(1.18);
+  transform: translateY(-2px);
+}
+
+.copy svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-top: 1.25em;
+  font-size: 1.1em;
+}
+
+/* The padding makes the small logos easier to tap without moving them */
+.social a {
+  display: flex;
+  margin: -0.4em;
+  padding: 0.4em;
+  border-radius: 0.5em;
+  transition: color 0.25s;
+}
+
+.social a:hover {
+  color: #bbf8d9;
+}
+
+/* Tablets and phones: the artwork goes below the text */
+@media (max-width: 1000px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: calc(var(--menu-bottom) + 2em) 0 var(--covered);
+    font-size: clamp(15px, 4vw, 21px);
+  }
+
+  .copy {
+    width: 89%;
+    max-width: 22em;
+    margin: 0 auto 1em;
+  }
+
+  .name {
+    font-size: 2.34em;
+  }
+
+  .artwork {
+    position: relative;
+    bottom: auto;
+    flex: none;
+    width: 100%;
+    margin-top: auto;
+    mask-image: linear-gradient(transparent, #000 6%);
+  }
+
+  .button {
+    padding: 0.7em 1em;
+  }
+
+  .highlights {
+    margin: 1.45em 0;
+  }
+
+  .highlights li + li {
+    margin-left: 1em;
+    padding-left: 1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+
+  .button,
+  .social a {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
 }

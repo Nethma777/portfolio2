@@ -4,6 +4,8 @@ A one-page portfolio. The live link goes on Kaumi's CV, so visitors are recruite
 
 **The design is finished and approved.** `design/reference.html` is a working version of it. Open it in a browser, scroll it, and read its code. The job is to rebuild it as a clean React project that looks and moves the same. Don't redesign it, and don't add sections, icons, cards or decoration.
 
+**One part has changed since then:** Kaumi replaced the hero and About sections with one new opening section, described under "The opening section" below. Where this file and the reference disagree about it, this file is right.
+
 ## Stack
 
 - React, TypeScript and Vite. Plain CSS with custom properties, one CSS Module per section.
@@ -17,11 +19,12 @@ src/
   content.ts        all text and links, so Kaumi can edit them in one place
   theme.ts          the chosen colour: 'emerald' | 'garnet' | 'midnight'
   App.tsx
-  components/       Nav, Sheet, GlassRing, WordReveal
-  sections/         Hero, About, Experience, Skills, Projects, Education, Achievements, Contact
+  components/       Nav, Sheet, GlassRing, Icon, Artwork (with rings.ts and artworkShader.ts)
+  sections/         About, Experience, Skills, Projects, Education, Achievements, Contact
   styles/           tokens.css, global.css
 public/
   glass/            pre-rendered glass images, three colours
+  kaumi*.webp       the opening artwork and its layers
   fonts/            Funnel Display and Funnel Sans (variable, 300 to 800)
 ```
 
@@ -38,28 +41,37 @@ Deep, dark, elegant, modern. Huge type, a lot of space, one glowing colour, one 
 | `--l` light | `#B9F5DC` | `#FFC4BE` | `#D3CBFF` |
 
 - Text is white. Main buttons are white with `--g` text. `--l` is only for link hover.
-- Sheet colours in order: Hero g, About s, Experience g, Skills d, Projects g, Education s, Achievements d, Contact g.
+- Sheet colours in order: About (its own dark green), Experience g, Skills d, Projects g, Education s, Achievements d, Contact g.
 - Funnel Display for headings and large text, Funnel Sans for reading text. Take sizes, weights and spacing from the reference.
-- Real glass panels appear in only three places: the menu bar, the project panel, and the LinkedIn and GitHub buttons.
+- Real glass panels appear in only four places: the menu bar, the opening section's buttons, the project panel, and the LinkedIn and GitHub buttons in Contact.
 
-**Never add:** pastel colours, small floating objects, icons, emoji, gradient text, bento grids, rows of cards, numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
+**Never add:** pastel colours, small floating objects, icons (except in the opening section), emoji, gradient text, bento grids, rows of cards, numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
+
+## The opening section
+
+Kaumi's name and details on the left, their artwork on the right. On phones the artwork goes below the text. The opening section and the menu use Arial and always stay emerald.
+
+- `kaumi.webp`: the full artwork, shown first. It stays as a still picture with reduced motion or without a graphics card. The original is `kaumi-about/kaumi.png`, which is not part of the site.
+- `kaumi-no-rings.webp`, `kaumi-cutout.webp`, `kaumi-depth.webp`: the artwork without its painted rings, where the figure is, and how near each part is.
+- The three glass rings and their symbols are real 3D shapes drawn with WebGL, with no library. They pass behind and in front of the figure and must never cross the face.
+- Never redraw or change Kaumi's face or figure.
 
 ## The glass ring
 
 A Möbius ring, one ribbon whose front and back are the same surface. It is Kaumi's full-stack idea: front end and back end as one continuous piece.
 
-- `{colour}-ring-frames.webp`: 16 views in a 4 by 4 grid, each 760 by 760. Hero only. The pointer's horizontal position picks the frame, using `background-position`.
+- `{colour}-ring-frames.webp`: 16 views in a 4 by 4 grid, each 760 by 760. No longer used on the site.
 - `{colour}-ring-closeup.webp`: behind Projects.
 - `{colour}-ring-full.webp`: beside Contact.
-- `{colour}-portrait.webp`: a stand-in for Kaumi's photo.
+- `{colour}-portrait.webp`: a stand-in photo. No longer used on the site.
 
-Load only the chosen colour's images. Preload the hero ones and lazy-load the rest.
+Load only the chosen colour's images. Preload the opening artwork and lazy-load the rest.
 
 ## Movement
 
 1. **Sliding sheets.** Each section is `position: sticky` with a rounded top and slides over the one before. The covered section shrinks slightly and fades. A section taller than the screen scrolls to its end first.
-2. **About text** lights up word by word while scrolling.
-3. **Ring** turns with the pointer.
+2. **Rings** rotate around the figure, faster while the mouse is over the artwork.
+3. **Artwork** turns towards the mouse.
 4. **Skills and Experience rows:** pointing at one dims the others.
 5. **Projects:** clicking a name changes the glass panel.
 
@@ -73,10 +85,9 @@ Copy the text exactly from the reference into `content.ts`. Never invent facts, 
 
 **Never publish:** her referees' names or contact details, her phone number, her home area beyond "Moratuwa, Sri Lanka", or the names of Genesis IT Labs' clients.
 
-Two pieces come later. Build the site so that adding the file is enough, with one switch each in `content.ts`:
+One piece comes later, with a switch in `content.ts`:
 
-- **Photo:** `public/me.png`, a cut-out with a transparent background. Until then show the stand-in portrait. Don't show the words "Your photo here" on the site.
-- **CV:** `public/Kaumi-Nethma-CV.pdf`. Until then hide the "Download my CV" button.
+- **CV:** `public/Kaumi-Nethma-CV.pdf`. Until then hide the "Download CV" button.
 
 ## Quality bar
 

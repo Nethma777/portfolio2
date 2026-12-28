@@ -1,0 +1,54 @@
+.name {
+  position: relative;
+  /* The filter in GlassName.tsx makes the glass. The glow is its light on the background. */
+  filter: url(#glass-letters) drop-shadow(0 0 0.2em #4dffb047);
+}
+
+.plain {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* GlassName.tsx sets these for each letter:
+   --near   0 when the mouse is far away, 1 when it is on the letter
+   --x --y  the mouse's place, from the middle of the letter
+   --lean   -1 when the mouse is to the left, 1 when it is to the right */
+.letter {
+  --near: 0;
+  --x: 0px;
+  --y: 0px;
+  --lean: 0;
+  position: relative;
+  display: inline-block;
+  transform: perspective(5em) translateY(calc(var(--near) * -0.09em)) rotateX(calc(var(--near) * 14deg))
+    rotateY(calc(var(--near) * var(--lean) * 32deg)) scale(calc(1 + var(--near) * 0.1));
+  color: transparent;
+  /* The mouse's light inside the glass, then the clear glass itself */
+  background-image:
+    radial-gradient(
+      circle 0.9em at calc(50% + var(--x)) calc(50% + var(--y)),
+      rgb(170 255 218 / calc(var(--near) * 0.7)),
+      transparent
+    ),
+    linear-gradient(#c9ffe8a6 20%, #3fbf8a80 52%, #8ff8cbb3 84%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* A thin outline keeps the letters sharp and easy to read */
+.letter::after {
+  content: attr(data-letter);
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke: 0.014em #effff8;
+  opacity: 0.9;
+}

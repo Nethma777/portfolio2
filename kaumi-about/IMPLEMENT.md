@@ -1,0 +1,9 @@
+Update my existing portfolio in place. Inspect its framework, About component, navigation, styles, link data and assets first. Implement the change and test it. Preserve unrelated changes, all other sections, routes, anchors and functionality.
+
+Use about-1440.png and about-390.png as desktop and phone visual targets. Open index.html in this folder for exact layout, spacing, colours, CSS masks and copy. Port it into the existing framework with scoped styles. These are visual references only. Never ship a screenshot as the page or embed the demo in an iframe.
+
+Copy kaumi.png unchanged into the site's local assets. Use this exact file as the hero image. This is my approved portrait. Keep the entire aspect ratio and all ring tips visible. Do not redraw, regenerate, stylize, crop, retouch, warp, recolour or replace it. Remove the old hero sculpture and ring rendering from this section. The laptop, symbols and rings are already in the image. Do not add duplicate rings or symbols. Do not upload personal photos or include the reference folder in the production site.
+
+Use real selectable HTML for every label and retain my existing Contact, CV download, GitHub and LinkedIn destinations. Use accessible links, clear focus indicators and the site's real icons. Preserve navigation behaviour and add the glass styling shown in the preview. Keep the wording exactly as shown. Mention duration once and omit project counts. Make the artwork scale proportionally on the right and stack below the copy on mobile. Keep text readable on tablets. Limit animation to subtle button hover and status dot effects with reduced-motion support.
+
+Run the project build and existing checks. Compare browser screenshots against both references, correct discrepancies and check intermediate widths for clipping, horizontal overflow and overlap. Test every link and CV download. Report changed files, screenshots, any missing destinations and checks you could not run. Do not deploy.

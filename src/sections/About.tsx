@@ -1,4 +1,5 @@
 import Artwork from '../components/Artwork';
+import GlassName from '../components/GlassName';
 import Icon from '../components/Icon';
 import { about, cv, links } from '../content';
 import styles from './About.module.css';
@@ -14,7 +15,7 @@ export default function About() {
               <span className={styles.dot} />
               {about.availability}
             </p>
-            <h1 className={styles.name}>{about.name}</h1>
+            <GlassName className={styles.name} name={about.name} />
             <p className={styles.role}>{about.role}</p>
             <p className={styles.text}>{about.text}</p>
             <p className={styles.status}>

@@ -1,5 +1,13 @@
 // All the text and links on the site.
 
+// The browser tab, search results and link previews. `address` is where the site is live.
+export const page = {
+  address: 'https://kauminethma.vercel.app',
+  title: 'Kaumi Nethma | Full-stack software engineer',
+  description: 'Kaumi Nethma, full-stack software engineer in Moratuwa, Sri Lanka.',
+  shareImageAlt: 'Kaumi Nethma, full-stack software engineer, in front of a ring of dark green glass',
+};
+
 // Switches: add the file to public/, then change `ready` to true.
 export const photo = { ready: false, src: '/me.png', alt: 'Kaumi Nethma' };
 export const cv = { ready: false, href: '/Kaumi-Nethma-CV.pdf', label: 'Download my CV' };

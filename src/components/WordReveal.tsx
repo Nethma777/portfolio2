@@ -24,7 +24,7 @@ export default function WordReveal({ text, className }: WordRevealProps) {
   return (
     <p ref={paragraph} className={className}>
       {text.split(' ').map((word, i) => (
-        <span key={i}>{word} </span>
+        <span key={i}>{`${word} `}</span>
       ))}
     </p>
   );

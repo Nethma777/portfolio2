@@ -7,6 +7,10 @@ const outlines = {
   ),
   arrow: <path d="M5 19 19 5M5 5h14v14" />,
   download: <path d="M12 2v19m-7-7 7 7 7-7" />,
+  chat: <path d="M3 4h14v10H9l-5 4v-4H3ZM7 8h6M7 11h3M20 9h1v12l-4-3h-5" />,
+  code: <path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18" />,
+  workflow: <path d="M8 2h8v6H8ZM2 16h8v6H2ZM14 16h8v6h-8ZM12 8v4M6 16v-4h12v4" />,
+  shield: <path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6" />,
 };
 
 const logos = {

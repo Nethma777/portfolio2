@@ -1,0 +1,5 @@
+Implement this Experience section in my existing portfolio. Read index.html and compare the desktop and mobile PNGs. Port the layout, wording and glass effects to the current framework with scoped CSS. Use stack.png as a decorative asset, preserving its screen blend mode. Keep the shared About navigation and working anchors, with Experience active when in view. Do not add a second navbar or use a screenshot as the page.
+
+Show Genesis IT Labs as the employer. Keep seven months for each role and the progression from intern to Associate Software Engineer. Omit dates, client and project names, project counts and specific technology names. Keep all four capability cards visible. Preserve the full delivery lifecycle and local and international client work. Use four columns on wide screens, two on tablets and one on phones. Keep all other portfolio sections unchanged.
+
+Run the build and project checks, compare against the reference screenshots and check mobile, tablet and desktop widths for clipping and overflow. Fix discrepancies and report changes. Do not deploy.

@@ -1,43 +1,292 @@
+/* Like the opening section, this one uses Arial and always stays emerald.
+   The bottom padding is 58px of space plus the 56px the next section covers. */
+.experience {
+  padding-bottom: 114px;
+  /* A sheet of glass sliding over About. scroll.ts moves --arrived from 0 to 1 on
+     the way up, so About gets more and more blurred, then disappears. */
+  --arrived: 1;
+  background: rgb(1 13 12 / calc(0.3 + 0.7 * var(--arrived) * var(--arrived)));
+  box-shadow: inset 0 1px 1px #fff5;
+  -webkit-backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  color: #f6fffa;
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+/* The glass is solid now, so there is nothing left to blur */
+.experience[data-arrived] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The sheet's inner box: the same side margins as the opening section, up to 1300px of content */
+.experience > :last-child {
+  --side: 6.6%;
+  max-width: none;
+  padding: 0 max(var(--side), 50% - 650px);
+}
+
+.experience :is(h2, h3, h4) {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+/* Menu links stop 16px above this margin, which leaves the design's 30px under the menu */
+.title {
+  margin: 14px 0 20px;
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+/* No backdrop blur: the lights behind these panels are already soft, so it would not show */
+.glass {
+  border: 1px solid #aafad43d;
+  background: linear-gradient(140deg, #b2fdda0e, #003d2914 55%, #61ecac0c);
+  box-shadow:
+    inset 0 1px 1px #fff3,
+    inset 0 -4px 18px #60ffc30b;
+}
+
+/* See-through, so the lights behind it show. isolation keeps the artwork's screen blend inside. */
 .job {
-  --columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  --gap: 28px 64px;
-  align-items: start;
-  margin-top: 72px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 34px 3.4%;
+  border-color: #b3ffda55;
+  border-radius: 30px;
+  background:
+    linear-gradient(120deg, #70f0b120, transparent 45%, #37ffac0e), linear-gradient(170deg, #0b3026a6, #011a15a6);
+}
+
+/* Screen blending makes the glass glow. The picture's black background is already transparent. */
+.artwork {
+  position: absolute;
+  top: 0;
+  right: 1%;
+  width: 38%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: hue-rotate(14deg) saturate(0.76);
 }
 
 .company {
-  font-size: clamp(34px, 3.8vw, 54px);
-  line-height: 1.05;
+  font-size: 32px;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
 }
 
-.role {
-  margin-top: 16px;
-  font-size: 24px;
+.roles {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 63%;
+  margin: 19px 0 23px;
+  padding: 0;
+  color: #bcffde;
+  font-size: 19px;
   line-height: 1.4;
+  list-style: none;
+}
+
+.roles li + li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* The second value is the arrow's text for screen readers: nothing */
+.roles li + li::before {
+  content: '⟶';
+  content: '⟶' / '';
+  color: #82dfb5;
+  font-size: 28px;
+}
+
+.length {
+  display: block;
+  margin-top: 4px;
+  color: #bfd6cf;
+  font-size: 15px;
 }
 
 .summary {
-  font-size: 26px;
-  line-height: 1.42;
+  width: 62%;
+  max-width: 675px;
+  color: #d1e4de;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-.rows {
-  margin-top: 80px;
-}
-
-.row {
-  --columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  --gap: 16px 64px;
-  padding: 38px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
-}
-
-.name {
-  font-size: clamp(27px, 2.8vw, 40px);
-  line-height: 1.1;
-}
-
-.text {
-  font-size: 22px;
+.subtitle {
+  margin: 32px 0 16px;
+  font-size: 25px;
   line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  padding: 22px;
+  border-radius: 23px;
+  transition: border-color 0.3s;
+}
+
+.card:hover {
+  border-color: #94ffc58c;
+}
+
+.card svg {
+  display: block;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border: 1px solid #aafad43d;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 17% 0%, #c8ffe882, transparent 32%),
+    linear-gradient(145deg, #4fbc8d50, #052d22 59%, #4bdc9966);
+  box-shadow:
+    inset 0 1px 2px #caffedc9,
+    inset 0 -3px 5px #8affca57,
+    0 4px 10px #0004;
+  color: #baffdc;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card h4 {
+  margin: 17px 0 9px;
+  font-size: 20px;
+  letter-spacing: -0.018em;
+}
+
+.card p {
+  color: #d1e4de;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1190px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1050px) {
+  .experience > :last-child {
+    --side: 4%;
+  }
+
+  .roles {
+    gap: 12px;
+    width: 68%;
+    font-size: 17px;
+  }
+
+  .roles li + li {
+    gap: 12px;
+  }
+
+  .cards {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+/* The two roles stack, and the artwork moves to the top corner */
+@media (max-width: 850px) {
+  .job {
+    padding: 24px;
+  }
+
+  .artwork {
+    top: 15px;
+    width: 36%;
+    height: 185px;
+  }
+
+  .roles {
+    display: block;
+    margin: 14px 0 22px;
+  }
+
+  .roles li + li {
+    margin-top: 14px;
+  }
+
+  .roles li + li::before {
+    display: none;
+  }
+
+  .summary {
+    width: 100%;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 650px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 570px) {
+  .title {
+    margin: 8px 0 15px;
+  }
+
+  .job {
+    padding: 20px;
+  }
+
+  .artwork {
+    top: 3px;
+    right: 0;
+    width: 30%;
+    height: 82px;
+  }
+
+  .company {
+    font-size: 24px;
+  }
+
+  .roles {
+    width: 100%;
+    margin-top: 26px;
+    font-size: 16px;
+  }
+
+  .length {
+    font-size: 14px;
+  }
+
+  .summary {
+    font-size: 15px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 }

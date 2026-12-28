@@ -43,29 +43,37 @@ export const about = {
 export const experience = {
   title: 'Experience',
   company: 'Genesis IT Labs',
-  role: 'Software engineer intern',
-  dates: 'April 2025 to April 2026',
+  roles: [
+    { title: 'Software Engineer Intern', length: '7 months' },
+    { title: 'Associate Software Engineer', length: '7 months' },
+  ],
   summary:
-    'I spent a year as a full-stack engineer on four client products, talking directly with local and international clients and turning what they asked for into working features.',
-  work: [
+    'I worked directly with clients in Sri Lanka and overseas. Across multiple technology stacks, I took features from the first requirements discussion through development, testing and release.',
+  artwork: '/experience-stack.webp',
+  expertiseTitle: 'Areas of expertise',
+  expertise: [
     {
-      name: 'Workforce compliance',
-      text: 'Built core modules of a PHP and MySQL platform: certificates, vehicle compliance, expiry alerts and reporting.',
+      icon: 'chat',
+      name: 'Client collaboration',
+      text: 'I met with clients across time zones to understand their workflows, clarify requirements and turn business needs into technical specifications.',
     },
     {
-      name: 'Production tracking',
-      text: 'Extended the system with dashboards, detailed reports and an integration with Xero accounting.',
+      icon: 'code',
+      name: 'Full-stack engineering',
+      text: 'I built user interfaces, backend services and database workflows that connected what users saw on screen with the business rules behind each action.',
     },
     {
-      name: 'Bank inventory approvals',
-      text: 'Built part of the workflow that sends stock to stores and branches after a manager approves it.',
+      icon: 'workflow',
+      name: 'Enterprise solutions',
+      text: 'I helped build inventory approvals for banking teams, added compliance alerts and connected production tracking software to an accounting platform.',
     },
     {
-      name: 'From request to release',
-      text: 'Gathered requirements, wrote technical specifications, ran manual test cases, and worked in Agile sprints with code reviews and pull requests.',
+      icon: 'shield',
+      name: 'Quality & delivery',
+      text: 'I wrote and ran manual tests, debugged features and submitted pull requests for review. I also updated technical documentation and took part in releases.',
     },
   ],
-};
+} as const;
 
 export const skills = {
   title: 'Skills',

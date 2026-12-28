@@ -1,82 +1,359 @@
-.ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* The same sheet of glass as Skills: Arial, always emerald. The bottom padding is
+   58px of space plus the 56px the next section covers. */
+.projects {
+  min-height: calc(100svh + 56px);
+  padding-bottom: 114px;
+  /* scroll.ts moves --arrived from 0 to 1 while this slides over Skills, so
+     Skills gets more and more blurred, then disappears. */
+  --arrived: 1;
+  background: rgb(1 13 12 / calc(0.3 + 0.7 * var(--arrived) * var(--arrived)));
+  box-shadow: inset 0 1px 1px #fff5;
+  -webkit-backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  color: #f6fffa;
+  font: 16px/1.5 Arial, sans-serif;
 }
 
-/* Keeps the left side dark, so the project names are easy to read */
-.shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--g) 34%, transparent 62%);
+/* The glass is solid now, so there is nothing left to blur */
+.projects[data-arrived] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The sheet's inner box: the same side margins as About, up to 1300px of content */
+.projects > :last-child {
+  --side: 6.6%;
+  max-width: none;
+  padding: 0 max(var(--side), 50% - 650px);
+}
+
+.projects button {
+  border: 1px solid;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.projects :is(button, a):hover {
+  border-color: #a8f9d7aa;
+}
+
+.projects :is(button, a):focus-visible {
+  outline: 2px solid #acffd9;
+  outline-offset: 2px;
+}
+
+/* Menu links stop 16px above this margin, which leaves the design's 42px under the menu */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0 28px;
+}
+
+.top h2 {
+  font-family: inherit;
+  font-size: clamp(38px, 4vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b0d2c5;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls span {
+  margin-right: 7px;
+}
+
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-color: #c5ffde52;
+  border-radius: 50%;
+  background: #bfffe409;
+  font-size: 22px;
 }
 
 .layout {
-  --columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  --gap: 40px 64px;
-  align-items: stretch;
-  margin-top: 72px;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  gap: 3%;
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
+  display: grid;
+  gap: 10px;
 }
 
-.project {
-  margin: 0;
-  padding: 10px 0;
-  border: 0;
-  background: none;
-  color: rgba(255, 255, 255, 0.62);
-  font: 600 clamp(36px, 4.4vw, 64px) / 1.04 var(--display);
-  letter-spacing: -0.028em;
+.list button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 20px 13px 14px;
+  border-color: #bfffdf19;
+  border-radius: 21px;
+  background: linear-gradient(130deg, #9effcd0a, #62f7da04);
+  color: #dfede9;
+  font-size: 21px;
+  letter-spacing: -0.02em;
   text-align: left;
-  cursor: pointer;
-  transition: color 0.25s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .project {
-    transition: none;
-  }
+/* The empty text after the slash keeps screen readers from reading the arrow */
+.list button::after {
+  content: '›' / '';
+  margin-left: auto;
+  color: #85b9a6;
+  font-size: 26px;
 }
 
-.project[aria-pressed='true'] {
-  color: #fff;
+/* The selected project and the main link share one look */
+.list button[aria-pressed='true'],
+.panel a {
+  border-color: #a3ffcc70;
+  background: linear-gradient(155deg, #97f5bf38, #063324 58%, #23664788);
+  box-shadow:
+    inset 0 1px 2px #edfff877,
+    inset 0 -3px 12px #86ffcd22;
+  color: #c4ffe1;
 }
 
+/* The black behind the illustrations is already transparent, so the lights show through */
+.picture {
+  flex: none;
+  width: 62px;
+  aspect-ratio: 1;
+  background: url('/projects-icons.webp') 0 0 / 300% 200%;
+  mix-blend-mode: screen;
+}
+
+/* See-through, so the lights behind it show */
 .panel {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  box-sizing: border-box;
-  min-height: 480px;
-  padding: clamp(28px, 3.6vw, 48px);
-  border-radius: 40px;
+  padding: clamp(28px, 3.1vw, 48px);
+  border: 1px solid #c9ffe345;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 83% 12%, #0b533c99, transparent 49%),
+    linear-gradient(125deg, #0c2b23a6, #021711a6 75%);
+  box-shadow:
+    inset 0 1px 1px #d7ffea66,
+    inset 0 -4px 24px #52f4a50c;
 }
 
-.meta {
-  font-size: 20px;
-  font-weight: 600;
+.panel .picture {
+  position: absolute;
+  top: 14px;
+  right: 4%;
+  width: 28%;
+}
+
+.panel header {
+  width: 71%;
+  min-height: clamp(142px, 11vw, 183px);
+}
+
+.type {
+  color: #aff6d2;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.panel h3 {
+  margin: 14px 0 12px;
+  font-family: inherit;
+  font-size: clamp(30px, 2.65vw, 42px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.034em;
+}
+
+.role {
+  color: #c3d9d1;
 }
 
 .text {
-  margin-top: 20px;
-  font-size: clamp(25px, 2.5vw, 35px);
-  font-weight: 500;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
+  margin: 13px 0 19px;
+  color: #dcebe5;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-.tech {
-  font-size: 20px;
+.highlight {
+  color: #afffd7;
+  font-size: 21px;
 }
 
-.code {
-  margin-top: 24px;
+.panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 22px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.panel li {
+  padding: 5px 11px;
+  border: 1px solid #9dffcd33;
+  border-radius: 30px;
+  background: #8feeb408;
+  color: #deefe6;
+  font-size: 13px;
+}
+
+.panel footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid #a9f4cc30;
+}
+
+.panel a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border: 1px solid #a3ffcc70;
+  border-radius: 32px;
+  font-size: 15px;
+}
+
+.panel a + a {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+.panel a svg {
+  width: 0.7em;
+  height: 0.7em;
+  stroke-width: 3;
+}
+
+@media (max-width: 1100px) {
+  .projects > :last-child {
+    --side: 4%;
+  }
+
+  .list button {
+    gap: 9px;
+    padding: 10px;
+    font-size: 18px;
+  }
+
+  .picture {
+    width: 48px;
+  }
+}
+
+/* Tablets and phones: the project buttons become a row that scrolls sideways */
+@media (max-width: 850px) {
+  .top {
+    margin: 10px 0 14px;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .list {
+    display: flex;
+    gap: 9px;
+    overflow: auto;
+    padding: 4px 2px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #548773 transparent;
+  }
+
+  .list button {
+    flex: none;
+    padding: 7px 13px 7px 7px;
+    border-radius: 16px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .list button::after {
+    display: none;
+  }
+
+  .picture {
+    width: 38px;
+  }
+
+  .panel {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .controls {
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .controls button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .panel {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .panel .picture {
+    top: 38px;
+    right: 2%;
+    width: 24%;
+  }
+
+  .panel header {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .panel h3 {
+    width: 78%;
+    font-size: 26px;
+  }
+
+  .type {
+    font-size: 12px;
+  }
+
+  .role,
+  .text {
+    font-size: 15px;
+  }
+
+  .highlight {
+    font-size: 18px;
+  }
+
+  .panel footer {
+    flex-wrap: wrap;
+  }
+
+  .panel a {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
 }

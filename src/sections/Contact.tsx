@@ -30,7 +30,7 @@ export default function Contact() {
       className={styles.contact}
       background={
         <>
-          <GlassRing view="full" className={styles.ring} />
+          <GlassRing className={styles.ring} />
           <div className={styles.shade} />
         </>
       }

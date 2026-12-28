@@ -4,7 +4,7 @@ A one-page portfolio. The live link goes on Kaumi's CV, so visitors are recruite
 
 **The design is finished and approved.** `design/reference.html` is a working version of it. Open it in a browser, scroll it, and read its code. The job is to rebuild it as a clean React project that looks and moves the same. Don't redesign it, and don't add sections, icons, cards or decoration.
 
-**Three parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience and Skills. They are described under "The opening section", "The Experience section" and "The Skills section" below. Where this file and the reference disagree about them, this file is right.
+**Four parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience, Skills and Projects. Each is described in its own part below. Where this file and the reference disagree about them, this file is right.
 
 ## Stack
 
@@ -27,6 +27,7 @@ public/
   kaumi*.webp       the opening artwork and its layers
   experience-stack.webp  the glass stack in Experience
   skills-*.webp     the glass cube in Skills and the bead on its rings
+  projects-icons.webp  the five glass illustrations in Projects
   fonts/            Funnel Display and Funnel Sans (variable, 300 to 800)
 ```
 
@@ -43,11 +44,11 @@ Deep, dark, elegant, modern. Huge type, a lot of space, one glowing colour, one 
 | `--l` light | `#B9F5DC` | `#FFC4BE` | `#D3CBFF` |
 
 - Text is white. Main buttons are white with `--g` text. `--l` is only for link hover.
-- Sheet colours in order: About (its own dark green), Experience and Skills (the same dark green, with moving lights), Projects g, Education s, Achievements d, Contact g.
+- Sheet colours in order: About (its own dark green), Experience, Skills and Projects (the same dark green, with moving lights), Education s, Achievements d, Contact g.
 - Funnel Display for headings and large text, Funnel Sans for reading text. Take sizes, weights and spacing from the reference.
-- Real glass panels appear in only six places: the menu bar, the opening section's buttons, the Experience panels, the Skills cards, the project panel, and the LinkedIn and GitHub buttons in Contact.
+- Real glass panels appear in only six places: the menu bar, the opening section's buttons, the Experience panels, the Skills cards, the project buttons and panel, and the LinkedIn and GitHub buttons in Contact.
 
-**Never add:** pastel colours, small floating objects, icons (except in the opening section, Experience and Skills), emoji, gradient text, bento grids, rows of cards (except in Experience and Skills), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
+**Never add:** pastel colours, small floating objects, icons (except in the opening section, Experience, Skills and Projects), emoji, gradient text, bento grids, rows of cards (except in Experience and Skills), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
 
 ## The opening section
 
@@ -80,12 +81,20 @@ Kaumi supplied this design too. Like Experience, it is a sheet of glass in Arial
 - Skills never fade: not when pointing at a card, and not while Projects slides over (`staysClear` on `Sheet`).
 - `MovingLights roaming` makes the lights travel further on their own.
 
+## The Projects section
+
+Kaumi supplied this design too. Like Skills, it is a sheet of glass in Arial that blurs the section before it, with `MovingLights roaming` behind it.
+
+- Five project buttons on the left and one glass panel on the right. Below 851px the buttons become a row that scrolls sideways above the panel.
+- Choosing a project changes the illustration, role, text, highlight, technologies and links together. The previous and next buttons and the arrow keys go round in a circle. Dengue prediction is first.
+- `projects-icons.webp` holds the five illustrations in a 3 by 2 grid, shown with `mix-blend-mode: screen`. Its colours are already adjusted and its background is transparent, so it needs no CSS filter.
+
 ## The glass ring
 
 A Möbius ring, one ribbon whose front and back are the same surface. It is Kaumi's full-stack idea: front end and back end as one continuous piece.
 
 - `{colour}-ring-frames.webp`: 16 views in a 4 by 4 grid, each 760 by 760. No longer used on the site.
-- `{colour}-ring-closeup.webp`: behind Projects.
+- `{colour}-ring-closeup.webp`: no longer used on the site.
 - `{colour}-ring-full.webp`: beside Contact.
 - `{colour}-portrait.webp`: a stand-in photo. No longer used on the site.
 
@@ -97,7 +106,7 @@ Load only the chosen colour's images. Preload the opening artwork and lazy-load 
 2. **Rings** rotate around the figure, faster while the mouse is over the artwork.
 3. **Artwork** turns towards the mouse.
 4. **Experience and Skills cards:** pointing at one brightens its border. Nothing dims.
-5. **Projects:** clicking a name changes the glass panel.
+5. **Projects:** choosing a project changes the glass panel.
 
 Sticky sections break normal `#` links, so menu clicks need the calculated scroll position used in the reference.
 
@@ -115,7 +124,7 @@ One piece comes later, with a switch in `content.ts`:
 
 ## Quality bar
 
-- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience and Skills match their own references).
+- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience, Skills and Projects match their own references).
 - No sideways scrolling from 360px to 1920px.
 - Works with keyboard only. Focus is always visible. The project list says which item is selected.
 - Lighthouse on mobile: performance 90+, accessibility 95+.

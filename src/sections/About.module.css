@@ -1,0 +1,19 @@
+.text {
+  margin-top: 64px;
+  font-size: clamp(30px, 4.5vw, 64px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 40px;
+  margin-top: 72px;
+}
+
+.availability {
+  font-size: 24px;
+}

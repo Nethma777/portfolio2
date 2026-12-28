@@ -1,0 +1,60 @@
+.schools {
+  --columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  --gap: 48px 64px;
+  margin-top: 72px;
+}
+
+.large {
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.04;
+}
+
+.small {
+  font-size: clamp(28px, 2.9vw, 42px);
+  line-height: 1.1;
+}
+
+.universityText {
+  margin-top: 22px;
+  font-size: 25px;
+  line-height: 1.45;
+}
+
+.schoolText {
+  margin-top: 22px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.paper {
+  --columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  --gap: 32px 64px;
+  margin-top: 112px;
+  padding-top: 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.paper .large {
+  font-size: clamp(32px, 4.2vw, 60px);
+}
+
+.paperText {
+  font-size: 25px;
+  line-height: 1.42;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+.link:hover {
+  color: var(--l);
+}

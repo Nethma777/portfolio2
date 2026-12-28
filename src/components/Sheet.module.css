@@ -1,0 +1,31 @@
+.sheet {
+  position: relative;
+  box-sizing: border-box;
+  margin-top: -56px;
+  padding: 128px 0 163px;
+  border-radius: 56px 56px 0 0;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+}
+
+.ground {
+  background: var(--g);
+}
+
+.dark {
+  background: var(--s);
+}
+
+.deep {
+  background: var(--d);
+}
+
+@media (max-width: 860px) {
+  .sheet {
+    padding: 88px 0 136px;
+    border-radius: 36px 36px 0 0;
+  }
+}

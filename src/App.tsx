@@ -1,11 +1,27 @@
-import { hero } from './content';
+import Nav from './components/Nav';
+import About from './sections/About';
+import Achievements from './sections/Achievements';
+import Contact from './sections/Contact';
+import Education from './sections/Education';
+import Experience from './sections/Experience';
+import Hero from './sections/Hero';
+import Projects from './sections/Projects';
+import Skills from './sections/Skills';
 
-// The sections are added in step 2.
 export default function App() {
   return (
-    <main>
-      <h1>{hero.name}</h1>
-      <p>{hero.role}</p>
-    </main>
+    <div className="site">
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Education />
+        <Achievements />
+        <Contact />
+      </main>
+    </div>
   );
 }

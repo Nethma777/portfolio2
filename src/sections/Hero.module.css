@@ -1,0 +1,110 @@
+/* The hero fills the screen. --size grows with it (up to 1080px), so the ring
+   and portrait keep the same proportions on taller screens. */
+.hero {
+  --size: clamp(800px, 100svh, 1080px);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-height: max(800px, 100svh);
+  overflow: hidden;
+  background: var(--g);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    calc(var(--size) * 0.95) calc(var(--size) * 0.7) at 56% 46%,
+    var(--d),
+    transparent 72%
+  );
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--size) * -0.08);
+  width: calc(var(--size) * 1.2);
+  margin-left: calc(var(--size) * -0.43125);
+}
+
+.portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--size) * 0.7825);
+  height: calc(var(--size) * 0.9);
+  margin-left: calc(var(--size) * -0.22);
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 98%);
+  mask-image: linear-gradient(#000 72%, transparent 98%);
+}
+
+.fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 380px;
+  background: linear-gradient(transparent, var(--g) 82%);
+}
+
+.inner {
+  position: relative;
+  padding-bottom: 92px;
+}
+
+.name {
+  font-size: min(12.9vw, 188px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: 30px;
+}
+
+.role {
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    min-height: max(844px, 100svh);
+  }
+
+  .glow {
+    background: radial-gradient(760px 560px at 56% 46%, var(--d), transparent 72%);
+  }
+
+  /* Measured from the bottom, so the ring stays behind the portrait on tall phones */
+  .ring {
+    top: calc(100% - 818px);
+    bottom: auto;
+    left: -26vw;
+    width: 152vw;
+    margin-left: 0;
+  }
+
+  .portrait {
+    bottom: 236px;
+    width: 92vw;
+    height: 530px;
+    margin-left: -46vw;
+  }
+
+  .name {
+    font-size: 23.5vw;
+    white-space: normal;
+  }
+}

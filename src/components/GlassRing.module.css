@@ -1,0 +1,15 @@
+/* 400% makes one of the 4 by 4 views fill the box */
+.turning {
+  aspect-ratio: 1;
+  background-size: 400% 400%;
+  background-position: 0% 0%;
+}
+
+.closeup {
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+.full {
+  object-fit: contain;
+}

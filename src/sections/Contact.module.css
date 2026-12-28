@@ -1,0 +1,44 @@
+section.contact {
+  display: flex;
+  align-items: center;
+  min-height: 800px;
+  padding-bottom: 128px;
+}
+
+.ring {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(1180px, 92vw);
+  height: 100%;
+  transform: translateX(-34%);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--g) 18%, transparent 74%);
+}
+
+.title {
+  font-size: clamp(64px, 12.4vw, 180px);
+}
+
+.email {
+  margin-top: 48px;
+  font-size: clamp(25px, 3.1vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.references {
+  margin-top: 32px;
+  font-size: 20px;
+}

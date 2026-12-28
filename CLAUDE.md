@@ -19,7 +19,7 @@ src/
   content.ts        all text and links, so Kaumi can edit them in one place
   theme.ts          the chosen colour: 'emerald' | 'garnet' | 'midnight'
   App.tsx
-  components/       Nav, Sheet, Icon, MovingLights, OrbitingRings (with orbits.ts), Artwork (with rings.ts and artworkShader.ts)
+  components/       Nav, Sheet, Icon, MovingLights, OrbitingRings (with orbits.ts), Artwork (with rings.ts, artworkShader.ts and simpleRings.ts)
   sections/         About, Experience, Skills, Projects, Education, Achievements, Contact
   styles/           tokens.css, global.css
 public/
@@ -56,9 +56,9 @@ Deep, dark, elegant, modern. Huge type, a lot of space, one glowing colour, one 
 
 Kaumi's name and details on the left, their artwork on the right. On phones the artwork goes below the text. The opening section and the menu use Arial and always stay emerald.
 
-- `kaumi.webp`: the full artwork, shown first. It stays as a still picture with reduced motion or without a graphics card. The original is `kaumi-about/kaumi.png`, which is not part of the site.
+- `kaumi.webp`: the full artwork, shown first. It stays as a still picture with reduced motion. The original is `kaumi-about/kaumi.png`, which is not part of the site.
 - `kaumi-no-rings.webp`, `kaumi-cutout.webp`, `kaumi-depth.webp`: the artwork without its painted rings, where the figure is, and how near each part is.
-- The three glass rings and their symbols are real 3D shapes drawn with WebGL, with no library. They pass behind and in front of the figure and must never cross the face.
+- The three glass rings and their symbols are real 3D shapes drawn with WebGL, with no library. They pass behind and in front of the figure and must never cross the face. Slow phones get a less sharp version first. If that is still too slow, or the device cannot do 3D, `simpleRings.ts` draws the same rings with plain lines, so they always rotate.
 - Never redraw or change Kaumi's face or figure.
 
 ## The Experience section

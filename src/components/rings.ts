@@ -135,6 +135,7 @@ const RINGS: Ring[] = [
   { radius: 0.468, symbol: databaseSymbol, symbolThickness: 0.0075, speed: -0.85, start: 4.4 - Math.PI, symbolStart: 5.5, sideways: 0.8, forward: [0.43, 0.3] },
 ];
 
+export const RING_RADII = RINGS.map(({ radius }) => radius);
 export const ringShapes = RINGS.map(({ radius }) => ringShape(radius));
 export const symbolShapes = RINGS.map(({ symbol }) => symbol());
 export const symbolThicknesses = RINGS.map(({ symbolThickness }) => symbolThickness);

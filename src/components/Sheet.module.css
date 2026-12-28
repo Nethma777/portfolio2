@@ -1,5 +1,5 @@
 .sheet {
-  position: relative;
+  position: sticky;
   box-sizing: border-box;
   margin-top: -56px;
   padding: 128px 0 163px;

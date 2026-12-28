@@ -112,6 +112,33 @@ button:focus-visible {
     0 40px 90px rgba(0, 0, 0, 0.45);
 }
 
+/* Pointing at one row dims the others */
+.row {
+  transition: opacity 0.3s;
+}
+
+@media (hover: hover) {
+  .rows:hover .row {
+    opacity: 0.35;
+  }
+
+  .rows .row:hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}
+
+/* A section takes focus after a menu click. That is a starting point, not a control. */
+section:focus,
+header:focus {
+  outline: none;
+}
+
 @media (max-width: 860px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);

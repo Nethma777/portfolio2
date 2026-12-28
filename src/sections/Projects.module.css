@@ -36,6 +36,13 @@
   letter-spacing: -0.028em;
   text-align: left;
   cursor: pointer;
+  transition: color 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project {
+    transition: none;
+  }
 }
 
 .project[aria-pressed='true'] {

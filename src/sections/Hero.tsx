@@ -1,4 +1,4 @@
-import GlassRing from '../components/GlassRing';
+import { TurningRing } from '../components/GlassRing';
 import { hero, photo } from '../content';
 import { glass } from '../theme';
 import styles from './Hero.module.css';
@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <header id="top" className={styles.hero}>
       <div className={styles.glow} />
-      <GlassRing view="turning" className={styles.ring} label={hero.ringAlt} />
+      <TurningRing className={styles.ring} label={hero.ringAlt} />
       <img
         className={styles.portrait}
         src={photo.ready ? photo.src : glass.portrait}

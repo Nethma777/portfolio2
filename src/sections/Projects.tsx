@@ -1,11 +1,11 @@
+import { useState } from 'react';
 import GlassRing from '../components/GlassRing';
 import Sheet from '../components/Sheet';
 import { projects } from '../content';
 import styles from './Projects.module.css';
 
 export default function Projects() {
-  // Step 3 makes the buttons change this.
-  const selected = projects.list[0];
+  const [selected, setSelected] = useState(projects.list[0]);
 
   return (
     <Sheet
@@ -27,12 +27,13 @@ export default function Projects() {
               type="button"
               aria-pressed={project === selected}
               className={styles.project}
+              onClick={() => setSelected(project)}
             >
               {project.name}
             </button>
           ))}
         </div>
-        <div className={`glass ${styles.panel}`}>
+        <div className={`glass ${styles.panel}`} aria-live="polite">
           <div>
             <p className={styles.meta}>{selected.meta}</p>
             <p className={`display ${styles.text}`}>{selected.text}</p>

@@ -13,9 +13,9 @@ export default function Experience() {
         </div>
         <p className={styles.summary}>{experience.summary}</p>
       </div>
-      <div className={styles.rows}>
+      <div className={`rows ${styles.rows}`}>
         {experience.work.map((item) => (
-          <div key={item.name} className={`columns ${styles.row}`}>
+          <div key={item.name} className={`columns row ${styles.row}`}>
             <h3 className={styles.name}>{item.name}</h3>
             <p className={styles.text}>{item.text}</p>
           </div>

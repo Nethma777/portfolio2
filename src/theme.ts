@@ -1,6 +1,6 @@
 export type Theme = 'emerald' | 'garnet' | 'midnight';
 
-// Change this one word to change the colour of the sections below Projects.
+// Change this one word to change the colour of the sections below Education.
 // Everything above that, and the menu, stays emerald to match the artwork.
 export const theme: Theme = 'emerald';
 

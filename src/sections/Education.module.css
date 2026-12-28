@@ -1,60 +1,361 @@
-.schools {
-  --columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  --gap: 48px 64px;
-  margin-top: 72px;
+/* The same sheet of glass as Projects: Arial, always emerald. The bottom padding is
+   58px of space plus the 56px the next section covers. */
+.education {
+  min-height: calc(100svh + 56px);
+  padding-bottom: 114px;
+  /* scroll.ts moves --arrived from 0 to 1 while this slides over Projects, so
+     Projects gets more and more blurred, then disappears. */
+  --arrived: 1;
+  background: rgb(1 13 12 / calc(0.3 + 0.7 * var(--arrived) * var(--arrived)));
+  box-shadow: inset 0 1px 1px #fff5;
+  -webkit-backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  color: #f6fffa;
+  font: 16px/1.5 Arial, sans-serif;
 }
 
-.large {
-  font-size: clamp(34px, 4.2vw, 60px);
-  line-height: 1.04;
+/* The glass is solid now, so there is nothing left to blur */
+.education[data-arrived] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-.small {
-  font-size: clamp(28px, 2.9vw, 42px);
-  line-height: 1.1;
+/* The sheet's inner box: the same side margins as About, up to 1300px of content */
+.education > :last-child {
+  --side: 6.6%;
+  max-width: none;
+  padding: 0 max(var(--side), 50% - 650px);
 }
 
-.universityText {
-  margin-top: 22px;
-  font-size: 25px;
-  line-height: 1.45;
+.education :is(h2, h3) {
+  font-family: inherit;
+  font-weight: 500;
 }
 
-.schoolText {
-  margin-top: 22px;
-  font-size: 22px;
-  line-height: 1.5;
+/* Menu links stop 16px above this margin, which leaves the design's 30px under the menu */
+.title {
+  margin: 14px 0 20px;
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
 }
 
-.paper {
-  --columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  --gap: 32px 64px;
-  margin-top: 112px;
-  padding-top: 56px;
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
+/* No backdrop blur: the lights behind these panels are already soft, so it would not show */
+.glass {
+  border: 1px solid #aafad43d;
+  background: linear-gradient(140deg, #b2fdda0e, #003d2914 55%, #61ecac0c);
+  box-shadow:
+    inset 0 1px 1px #fff3,
+    inset 0 -4px 18px #60ffc30b;
 }
 
-.paper .large {
-  font-size: clamp(32px, 4.2vw, 60px);
+/* ---------- The degree ---------- */
+
+/* See-through, so the lights behind it show */
+.degree {
+  position: relative;
+  padding: 34px 3.5%;
+  border-color: #baffd95c;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 78% 50%, #104b3799, transparent 45%),
+    linear-gradient(130deg, #10372ba6, #021914a6 62%);
 }
 
-.paperText {
-  font-size: 25px;
-  line-height: 1.42;
+.artwork {
+  position: absolute;
+  top: 2%;
+  right: 3%;
+  width: 40%;
+  height: 96%;
 }
 
-.link {
-  display: inline-flex;
+.artwork > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The black behind the cap is already transparent, so the lights show through */
+.artwork img {
+  mix-blend-mode: screen;
+}
+
+.dates {
+  display: flex;
   align-items: center;
-  min-height: 44px;
-  margin-top: 20px;
-  font-size: 22px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 7px;
+  gap: 10px;
+  color: #a6eacb;
+  font-size: 15px;
 }
 
-.link:hover {
-  color: var(--l);
+.dates::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a0ffcf;
+  box-shadow: 0 0 12px #77ffc9;
+}
+
+.degree h3 {
+  margin: 16px 0 8px;
+  font-size: clamp(31px, 3vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.degreeName {
+  color: #d1ebe0;
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+
+.degree dl {
+  display: flex;
+  gap: 28px;
+  margin: 30px 0 0;
+}
+
+.degree dl div + div {
+  padding-left: 28px;
+  border-left: 1px solid #96f2bd50;
+}
+
+.degree dt {
+  margin-bottom: 4px;
+  color: #b7d1c7;
+  font-size: 14px;
+}
+
+.degree dd {
+  margin: 0;
+  color: #baffda;
+  font-size: clamp(19px, 1.6vw, 24px);
+  letter-spacing: -0.02em;
+}
+
+.degree dd span {
+  color: #a3c4b6;
+  font-size: 16px;
+}
+
+/* ---------- The paper and the school ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 29px 34px;
+  border-radius: 25px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #acebcb;
+  font-size: 15px;
+}
+
+.label svg,
+.card a {
+  border: 1px solid #aafad43d;
+  background: linear-gradient(161deg, #88e9b650, #05332377 54%, #74ffc642);
+  box-shadow:
+    inset 0 1px 2px #fffb,
+    inset 0 -2px 9px #83ffba44;
+}
+
+.label svg {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 13px;
+}
+
+.card svg {
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card h3 {
+  margin: 19px 0 10px;
+  font-size: clamp(23px, 1.9vw, 29px);
+  line-height: 1.23;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  margin-bottom: 20px;
+  color: #c8dfd6;
+  line-height: 1.6;
+}
+
+.card a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 10px 20px;
+  border-color: #aaffd27d;
+  border-radius: 32px;
+  color: #effff6;
+  font-size: 15px;
+}
+
+.card a svg {
+  width: 17px;
+}
+
+.card a:hover {
+  background-color: #286046;
+}
+
+.card a:focus-visible {
+  outline: 2px solid #beffdc;
+  outline-offset: 4px;
+}
+
+.card ul {
+  width: 100%;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #bfffd827;
+  color: #cae0d8;
+}
+
+.card li:last-child {
+  padding-bottom: 5px;
+  border: 0;
+}
+
+.card strong {
+  color: #b9ffda;
+  font-weight: 500;
+  text-align: right;
+}
+
+@media (max-width: 1050px) {
+  .education > :last-child {
+    --side: 4%;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .degree dl {
+    gap: 16px;
+  }
+
+  .degree dl div + div {
+    padding-left: 16px;
+  }
+
+  .artwork {
+    width: 36%;
+  }
+}
+
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artwork {
+    right: 1%;
+    width: 30%;
+  }
+
+  .degree h3 {
+    max-width: 70%;
+  }
+}
+
+@media (max-width: 680px) {
+  .title {
+    margin: 8px 0 16px;
+  }
+
+  .degree,
+  .card {
+    padding: 21px;
+    border-radius: 21px;
+  }
+
+  .artwork {
+    top: 10px;
+    right: 3%;
+    width: 34%;
+    height: 86px;
+  }
+
+  .dates,
+  .label {
+    font-size: 14px;
+  }
+
+  .degree h3 {
+    max-width: 66%;
+    margin: 14px 0;
+    font-size: 26px;
+  }
+
+  .degreeName {
+    font-size: 16px;
+  }
+
+  .degree dl {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .degree dl div + div {
+    padding: 0;
+    border: 0;
+  }
+
+  .degree dt {
+    margin: 0;
+  }
+
+  .degree dd {
+    font-size: 18px;
+  }
+
+  .grid {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .text,
+  .card li {
+    font-size: 15px;
+  }
+
+  .card li {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import Icon from '../components/Icon';
 import MovingLights from '../components/MovingLights';
-import OrbitingCube from '../components/OrbitingCube';
+import OrbitingRings from '../components/OrbitingRings';
+import { cube } from '../components/orbits';
 import Sheet from '../components/Sheet';
 import { skills } from '../content';
 import styles from './Skills.module.css';
@@ -27,7 +28,7 @@ export default function Skills() {
         </div>
         <div className={styles.grid}>
           <div className={`${styles.artwork} ${filter === ALL ? '' : styles.filtered}`}>
-            <OrbitingCube cube={skills.cube} bead={skills.bead} />
+            <OrbitingRings orbit={cube} />
           </div>
           {groups.map((group) => (
             <article key={group.name} className={styles.card}>

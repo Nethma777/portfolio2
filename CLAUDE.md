@@ -4,7 +4,7 @@ A one-page portfolio. The live link goes on Kaumi's CV, so visitors are recruite
 
 **The design is finished and approved.** `design/reference.html` is a working version of it. Open it in a browser, scroll it, and read its code. The job is to rebuild it as a clean React project that looks and moves the same. Don't redesign it, and don't add sections, icons, cards or decoration.
 
-**Four parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience, Skills and Projects. Each is described in its own part below. Where this file and the reference disagree about them, this file is right.
+**Five parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience, Skills, Projects and Education. Each is described in its own part below. Where this file and the reference disagree about them, this file is right.
 
 ## Stack
 
@@ -19,7 +19,7 @@ src/
   content.ts        all text and links, so Kaumi can edit them in one place
   theme.ts          the chosen colour: 'emerald' | 'garnet' | 'midnight'
   App.tsx
-  components/       Nav, Sheet, GlassRing, Icon, MovingLights, OrbitingCube, Artwork (with rings.ts and artworkShader.ts)
+  components/       Nav, Sheet, GlassRing, Icon, MovingLights, OrbitingRings (with orbits.ts), Artwork (with rings.ts and artworkShader.ts)
   sections/         About, Experience, Skills, Projects, Education, Achievements, Contact
   styles/           tokens.css, global.css
 public/
@@ -28,6 +28,7 @@ public/
   experience-stack.webp  the glass stack in Experience
   skills-*.webp     the glass cube in Skills and the bead on its rings
   projects-icons.webp  the five glass illustrations in Projects
+  education-*.webp  the graduation cap in Education and the bead on its ring
   fonts/            Funnel Display and Funnel Sans (variable, 300 to 800)
 ```
 
@@ -44,11 +45,11 @@ Deep, dark, elegant, modern. Huge type, a lot of space, one glowing colour, one 
 | `--l` light | `#B9F5DC` | `#FFC4BE` | `#D3CBFF` |
 
 - Text is white. Main buttons are white with `--g` text. `--l` is only for link hover.
-- Sheet colours in order: About (its own dark green), Experience, Skills and Projects (the same dark green, with moving lights), Education s, Achievements d, Contact g.
+- Sheet colours in order: About (its own dark green), Experience, Skills, Projects and Education (the same dark green, with moving lights), Achievements d, Contact g.
 - Funnel Display for headings and large text, Funnel Sans for reading text. Take sizes, weights and spacing from the reference.
-- Real glass panels appear in only six places: the menu bar, the opening section's buttons, the Experience panels, the Skills cards, the project buttons and panel, and the LinkedIn and GitHub buttons in Contact.
+- Real glass panels appear in only seven places: the menu bar, the opening section's buttons, the Experience panels, the Skills cards, the project buttons and panel, the Education cards, and the LinkedIn and GitHub buttons in Contact.
 
-**Never add:** pastel colours, small floating objects, icons (except in the opening section, Experience, Skills and Projects), emoji, gradient text, bento grids, rows of cards (except in Experience and Skills), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
+**Never add:** pastel colours, small floating objects, icons (except in the opening section, Experience, Skills, Projects and Education), emoji, gradient text, bento grids, rows of cards (except in Experience, Skills and Education), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
 
 ## The opening section
 
@@ -77,7 +78,7 @@ Kaumi supplied this design too. Like Experience, it is a sheet of glass in Arial
 - Eight cards with every skill as text: three columns on wide screens, two on tablets, one on phones.
 - Four filter buttons (All, Development, Data, Tools & practices) that say which one is pressed. All is on at first.
 - The glass cube is decoration: in the middle of the grid with All, beside the heading below 981px. Its colours are already adjusted, so it needs no CSS filter.
-- `OrbitingCube` draws two glass rings with three beads that turn slowly around the cube, using `skills-cube-only.webp` and `skills-bead.webp`. Both were made from `skills-cube.webp`, the original picture with painted rings, which is no longer shown.
+- `OrbitingRings` draws two glass rings with three beads that turn slowly around the cube, using `skills-cube-only.webp` and `skills-bead.webp`. Both were made from `skills-cube.webp`, the original picture with painted rings, which is no longer shown.
 - Skills never fade: not when pointing at a card, and not while Projects slides over (`staysClear` on `Sheet`).
 - `MovingLights roaming` makes the lights travel further on their own.
 
@@ -88,6 +89,14 @@ Kaumi supplied this design too. Like Skills, it is a sheet of glass in Arial tha
 - Five project buttons on the left and one glass panel on the right. Below 851px the buttons become a row that scrolls sideways above the panel.
 - Choosing a project changes the illustration, role, text, highlight, technologies and links together. The previous and next buttons and the arrow keys go round in a circle. Dengue prediction is first.
 - `projects-icons.webp` holds the five illustrations in a 3 by 2 grid, shown with `mix-blend-mode: screen`. Its colours are already adjusted and its background is transparent, so it needs no CSS filter.
+
+## The Education section
+
+Kaumi supplied this design too. It is another sheet of glass in Arial that blurs the section before it, with `MovingLights roaming` behind it.
+
+- One wide panel for the degree, with the honours and CGPA prominent. Below it, the IEEE paper and the school side by side, stacked below 851px.
+- `education-cap.webp` is decoration, shown with `mix-blend-mode: screen`. It was made from the supplied artwork by taking out its painted ring, adjusting its colours and making its background transparent.
+- `OrbitingRings` draws one glass ring with two beads that turns slowly around the cap. The cap and the cube share this component, and `orbits.ts` holds their sizes.
 
 ## The glass ring
 
@@ -124,7 +133,7 @@ One piece comes later, with a switch in `content.ts`:
 
 ## Quality bar
 
-- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience, Skills and Projects match their own references).
+- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience, Skills, Projects and Education match their own references).
 - No sideways scrolling from 360px to 1920px.
 - Works with keyboard only. Focus is always visible. The project list says which item is selected.
 - Lighthouse on mobile: performance 90+, accessibility 95+.

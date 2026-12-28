@@ -79,8 +79,6 @@ export const experience = {
 export const skills = {
   title: 'Skills',
   filters: ['All', 'Development', 'Data', 'Tools & practices'],
-  cube: '/skills-cube-only.webp',
-  bead: '/skills-bead.webp',
   groups: [
     {
       icon: 'code',
@@ -203,22 +201,31 @@ export const projects = {
 export const education = {
   title: 'Education',
   university: {
+    dates: '2022 – 2026',
     name: 'University of Moratuwa',
-    lines: [
-      'BSc (Hons) in Information Technology',
-      'Upper Second Class Honours, CGPA 3.50 out of 4.00',
-      '2022 to 2026',
-    ],
-  },
-  school: {
-    name: "President's College, Embilipitiya",
-    lines: ['G.C.E. Advanced Level in Biological Science', "G.C.E. Ordinary Level, 9 A's", '2010 to 2019'],
+    degree: 'BSc (Hons) in Information Technology',
+    classLabel: 'Degree classification',
+    class: 'Upper Second Class Honours',
+    gradeLabel: 'CGPA',
+    grade: '3.50',
+    gradeOutOf: '/ 4.00',
   },
   paper: {
-    title: 'Published with IEEE in 2024',
-    text: "“Artista – Digital Art Marketplace”, 9th International Conference on Information Technology Research (ICITR). I'm one of seven authors.",
+    type: 'IEEE publication',
+    date: '2024',
+    title: 'Artista – Digital Art Marketplace',
+    text: 'I co-authored this paper with six other researchers for the 9th International Conference on Information Technology Research (ICITR).',
     link: 'Read the paper',
     url: 'https://doi.org/10.1109/ICITR64794.2024.10857770',
+  },
+  school: {
+    type: 'Secondary education',
+    date: '2010 – 2019',
+    name: 'President’s College, Embilipitiya',
+    results: [
+      { exam: 'G.C.E. Advanced Level', result: 'Biological Science' },
+      { exam: 'G.C.E. Ordinary Level', result: '9 A’s' },
+    ],
   },
 };
 

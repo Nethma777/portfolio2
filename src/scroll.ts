@@ -68,7 +68,7 @@ function layOutSheets(main: HTMLElement) {
     const content = element.lastElementChild as HTMLElement;
     content.style.transform = covered ? `translateY(${-70 * covered}px) scale(${1 - 0.06 * covered})` : '';
     content.style.opacity = covered && !element.dataset.staysClear ? `${1 - 0.75 * covered}` : '';
-    // Tells the next section how far it has arrived. Experience, Skills and Projects frost their glass with this.
+    // Tells the next section how far it has arrived. The glass sections, from Experience to Education, get frosted with this.
     const arrived = prefersStill() ? 1 : covered;
     next.element.style.setProperty('--arrived', `${arrived}`);
     next.element.toggleAttribute('data-arrived', arrived === 1);

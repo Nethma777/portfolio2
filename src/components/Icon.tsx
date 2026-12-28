@@ -18,6 +18,8 @@ const outlines = {
   chart: <path d="M3 3v18h18M7 16l5-6 3 3 6-8M16 5h5v5" />,
   cloud: <path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13.5 1.4A4.4 4.4 0 0 1 19 19ZM12 16V9m-3 3 3-3 3 3" />,
   cycle: <path d="M4 10a8 8 0 0 1 14-4l3 3M21 4v5h-5M20 14a8 8 0 0 1-14 4l-3-3M3 20v-5h5M9 12l2 2 4-4" />,
+  document: <path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5" />,
+  school: <path d="M2 8 12 2l10 6H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20" />,
   shield: <path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6" />,
 };
 

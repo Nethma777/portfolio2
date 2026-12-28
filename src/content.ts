@@ -218,15 +218,6 @@ export const education = {
     link: 'Read the paper',
     url: 'https://doi.org/10.1109/ICITR64794.2024.10857770',
   },
-  school: {
-    type: 'Secondary education',
-    date: '2010 – 2019',
-    name: 'President’s College, Embilipitiya',
-    results: [
-      { exam: 'G.C.E. Advanced Level', result: 'Biological Science' },
-      { exam: 'G.C.E. Ordinary Level', result: '9 A’s' },
-    ],
-  },
 };
 
 export const achievements = {

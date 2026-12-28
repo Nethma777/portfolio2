@@ -58,16 +58,21 @@ function measureSheets(main: HTMLElement) {
 // A section marked data-stays-clear does not fade.
 function layOutSheets(main: HTMLElement) {
   const sheets = measureSheets(main);
-  sheets.forEach(({ element, stickyTop, stuckAt }, i) => {
+  sheets.forEach(({ element, start, stickyTop, stuckAt }, i) => {
     element.style.top = `${stickyTop}px`;
     const next = sheets[i + 1];
-    if (!next) return;
 
     // 0 when this section sticks, 1 when the next one covers it completely
-    const covered = prefersStill() ? 0 : clamp((scrollY - stuckAt) / (next.start - stuckAt), 0, 1);
+    const covered = !next || prefersStill() ? 0 : clamp((scrollY - stuckAt) / (next.start - stuckAt), 0, 1);
+    // A section nobody can see rests: its lights, rings and blur stop, which keeps the page fast.
+    element.toggleAttribute('data-resting', covered === 1 || start > scrollY + innerHeight);
+    if (!next) return;
+
     const content = element.lastElementChild as HTMLElement;
     content.style.transform = covered ? `translateY(${-70 * covered}px) scale(${1 - 0.06 * covered})` : '';
-    content.style.opacity = covered && !element.dataset.staysClear ? `${1 - 0.75 * covered}` : '';
+    const fade = element.dataset.staysClear ? 1 : 1 - 0.75 * covered;
+    // Fully covered text is not drawn, but the Tab key and screen readers still reach it.
+    content.style.opacity = covered === 1 ? '0' : covered ? `${fade}` : '';
     // Tells the next section how far it has arrived. The glass sections, from Experience to Contact, get frosted with this.
     const arrived = prefersStill() ? 1 : covered;
     next.element.style.setProperty('--arrived', `${arrived}`);

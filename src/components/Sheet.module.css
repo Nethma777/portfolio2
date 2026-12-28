@@ -7,6 +7,12 @@
   overflow: hidden;
 }
 
+/* Set by scroll.ts while a section is out of sight */
+section.sheet[data-resting] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .inner {
   position: relative;
 }

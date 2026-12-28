@@ -95,7 +95,7 @@ Kaumi supplied this design too. Like Skills, it is a sheet of glass in Arial tha
 
 Kaumi supplied this design too. It is another sheet of glass in Arial that blurs the section before it, with `MovingLights roaming` behind it.
 
-- One wide panel for the degree, with the honours and CGPA prominent. Below it, the IEEE paper and the school side by side, stacked below 851px.
+- One wide panel for the degree, with the honours and CGPA prominent. Below it, the IEEE paper in a panel of the same width. Kaumi removed the school details, so leave them out.
 - `education-cap.webp` is decoration, shown with `mix-blend-mode: screen`. It was made from the supplied artwork by taking out its painted ring, adjusting its colours and making its background transparent.
 - `OrbitingRings` draws one glass ring with two beads that turns slowly around the cap. The cube, the cap and the laptop share this component, and `orbits.ts` holds their sizes.
 
@@ -137,6 +137,8 @@ Preload the opening artwork and lazy-load the rest.
 5. **Projects:** choosing a project changes the glass panel.
 
 Sticky sections break normal `#` links, so menu clicks need the calculated scroll position used in the reference.
+
+**Keep it fast.** `scroll.ts` marks a section `data-resting` while nobody can see it, and its lights, rings and blur stop. New effects must respect this. Animate only `transform` and `opacity`, never borders, colours or shadows on large elements.
 
 With `prefers-reduced-motion`, nothing moves or fades and all text is fully visible.
 

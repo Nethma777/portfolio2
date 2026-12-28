@@ -96,6 +96,7 @@ export default function Artwork({ src, alt, className }: ArtworkProps) {
   useEffect(() => {
     const box = boxRef.current!;
     const canvas = canvasRef.current!;
+    const section = box.closest('header')!;
     const target = { x: 0, y: 0, touched: 0 };
     const now = { x: 0, y: 0, touched: 0, angle: 0 };
     const pointer = { x: 0.5, y: 0.5 };
@@ -177,7 +178,7 @@ export default function Artwork({ src, alt, className }: ArtworkProps) {
         canvas.style.opacity = still ? '0' : '1';
         if (still) box.style.transform = '';
         // No work while the next section covers the artwork.
-        if (still || scrollY > innerHeight * 1.5) return;
+        if (still || section.hasAttribute('data-resting')) return;
 
         // Move part of the way each frame, so everything eases into place.
         const ease = 1 - Math.exp(-5 * seconds);

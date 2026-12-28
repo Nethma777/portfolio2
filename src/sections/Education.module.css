@@ -141,20 +141,14 @@
   font-size: 16px;
 }
 
-/* ---------- The paper and the school ---------- */
-
-.grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 22px;
-  margin-top: 22px;
-}
+/* ---------- The paper ---------- */
 
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 29px 34px;
+  margin-top: 22px;
+  padding: 29px 3.5%;
   border-radius: 25px;
 }
 
@@ -228,33 +222,6 @@
   outline-offset: 4px;
 }
 
-.card ul {
-  width: 100%;
-  margin: auto 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.card li {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 15px 0;
-  border-bottom: 1px solid #bfffd827;
-  color: #cae0d8;
-}
-
-.card li:last-child {
-  padding-bottom: 5px;
-  border: 0;
-}
-
-.card strong {
-  color: #b9ffda;
-  font-weight: 500;
-  text-align: right;
-}
-
 @media (max-width: 1050px) {
   .education > :last-child {
     --side: 4%;
@@ -278,10 +245,6 @@
 }
 
 @media (max-width: 850px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .artwork {
     right: 1%;
     width: 30%;
@@ -344,18 +307,11 @@
     font-size: 18px;
   }
 
-  .grid {
-    gap: 16px;
+  .card {
     margin-top: 16px;
   }
 
-  .text,
-  .card li {
+  .text {
     font-size: 15px;
-  }
-
-  .card li {
-    flex-wrap: wrap;
-    gap: 4px 16px;
   }
 }

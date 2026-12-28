@@ -12,6 +12,14 @@
   font-display: swap;
 }
 
+/* How far a section has slid in (see scroll.ts). Not passing it on to everything
+   inside the section makes scrolling much cheaper. */
+@property --arrived {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
 body {
   margin: 0;
   background: var(--g);
@@ -68,6 +76,12 @@ button:focus-visible {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 clamp(20px, 4.4vw, 56px);
+}
+
+/* Sections shrink while they are covered. This makes the browser shrink a finished
+   picture of the section, instead of drawing it again at every size. */
+main > * > :last-child {
+  will-change: transform;
 }
 
 /* A section takes focus after a menu click. That is a starting point, not a control. */

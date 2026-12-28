@@ -22,7 +22,11 @@ export type Orbit = {
 const TURN = 0.2;
 const BEAD_SPEED = 0.15; // on top of the turning
 
-const STEPS = 140; // short lines that make up one ring
+// Each ring is made of short pieces, and each piece is a line through a few points.
+// Few pieces keep it fast, and many points keep it round.
+const PIECES = 30;
+const POINTS = 5; // in one piece
+const STEPS = PIECES * POINTS;
 
 // Where a point on a ring is in the picture. `z` is above 0 in front of the object.
 function place({ middle, lean, lookingDown, camera }: Orbit, radius: number, angle: number, turn: number) {
@@ -48,14 +52,20 @@ function drawRings(pen: CanvasRenderingContext2D, orbit: Orbit, bead: HTMLImageE
       place(orbit, radius, (i / STEPS) * Math.PI * 2, turn),
     );
 
-    for (let i = 0; i < STEPS; i++) {
-      const [a, b] = [points[i], points[i + 1]];
+    // Which way is across the tube, at each point
+    const sideways = points.map((_, i) => {
+      const before = points[(i - 1 + STEPS) % STEPS];
+      const after = points[(i + 1) % STEPS];
+      const length = Math.hypot(after.x - before.x, after.y - before.y);
+      return { x: (after.y - before.y) / length, y: (before.x - after.x) / length };
+    });
+
+    for (let i = 0; i < STEPS; i += POINTS) {
+      const [a, b] = [points[i], points[i + POINTS]];
       if (a.z + b.z > 0 !== front) continue;
       // Bright places travel around the ring, and the front is brighter than the back.
       const shine = (0.5 + 0.5 * Math.cos((i / STEPS) * Math.PI * 4 + time * BEAD_SPEED * 2 + index)) ** 8;
       const strength = brightness * (0.65 + (0.25 * a.z) / radius + 0.4 * shine);
-      const length = Math.hypot(b.x - a.x, b.y - a.y);
-      const [x, y] = [(b.y - a.y) / length, (a.x - b.x) / length];
 
       // Two fine lines side by side with a faint fill look like a thin glass tube.
       for (const [offset, width, share] of [[0, 4, 0.22], [-2.2, 1.4, 1], [2.2, 1.4, 0.75]]) {
@@ -63,8 +73,7 @@ function drawRings(pen: CanvasRenderingContext2D, orbit: Orbit, bead: HTMLImageE
         pen.strokeStyle = `rgb(190 255 226 / ${strength * share})`;
         pen.lineWidth = width * thickness * a.size;
         pen.beginPath();
-        pen.moveTo(a.x + x * shift, a.y + y * shift);
-        pen.lineTo(b.x + x * shift, b.y + y * shift);
+        for (let j = i; j <= i + POINTS; j++) pen.lineTo(points[j].x + sideways[j].x * shift, points[j].y + sideways[j].y * shift);
         pen.stroke();
       }
     }
@@ -92,7 +101,12 @@ export default function OrbitingRings({ orbit }: { orbit: Orbit }) {
     let last = 0;
     let frame = 0;
 
+    const section = canvas.closest('section')!;
+
     const draw = (now: number) => {
+      frame = requestAnimationFrame(draw);
+      // No work while another section covers this one.
+      if (section.hasAttribute('data-resting')) return;
       // With reduced motion the rings are drawn, but time stands still.
       if (last && !prefersStill()) time += Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -113,7 +127,6 @@ export default function OrbitingRings({ orbit }: { orbit: Orbit }) {
       drawRings(pen, orbit, beadImage, time, false);
       pen.restore();
       drawRings(pen, orbit, beadImage, time, true);
-      frame = requestAnimationFrame(draw);
     };
 
     // Only work while the object is on the screen.

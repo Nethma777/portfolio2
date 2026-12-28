@@ -19,7 +19,6 @@ const outlines = {
   cloud: <path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13.5 1.4A4.4 4.4 0 0 1 19 19ZM12 16V9m-3 3 3-3 3 3" />,
   cycle: <path d="M4 10a8 8 0 0 1 14-4l3 3M21 4v5h-5M20 14a8 8 0 0 1-14 4l-3-3M3 20v-5h5M9 12l2 2 4-4" />,
   document: <path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5" />,
-  school: <path d="M2 8 12 2l10 6H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20" />,
   people: (
     <>
       <circle cx="9" cy="7" r="4" />

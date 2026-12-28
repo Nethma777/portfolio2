@@ -5,6 +5,11 @@
   pointer-events: none;
 }
 
+/* Set by scroll.ts while the section is out of sight */
+[data-resting] > .lights {
+  display: none;
+}
+
 /* Two movements at once: `translate` leans towards the mouse, `transform` drifts.
    They are separate properties, so they add up. */
 .light {

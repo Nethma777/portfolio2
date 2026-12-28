@@ -7,7 +7,7 @@ import { education } from '../content';
 import styles from './Education.module.css';
 
 export default function Education() {
-  const { university, paper, school } = education;
+  const { university, paper } = education;
 
   return (
     <Sheet id="education" color="ground" background={<MovingLights roaming />} className={styles.education}>
@@ -32,34 +32,18 @@ export default function Education() {
           </div>
         </dl>
       </article>
-      <div className={styles.grid}>
-        <article className={`${styles.glass} ${styles.card}`}>
-          <p className={styles.label}>
-            <Icon name="document" />
-            {paper.type} &nbsp;·&nbsp; {paper.date}
-          </p>
-          <h3>{paper.title}</h3>
-          <p className={styles.text}>{paper.text}</p>
-          <a href={paper.url} target="_blank" rel="noopener">
-            {paper.link}
-            <Icon name="arrow" />
-          </a>
-        </article>
-        <article className={`${styles.glass} ${styles.card}`}>
-          <p className={styles.label}>
-            <Icon name="school" />
-            {school.type} &nbsp;·&nbsp; {school.date}
-          </p>
-          <h3>{school.name}</h3>
-          <ul>
-            {school.results.map(({ exam, result }) => (
-              <li key={exam}>
-                {exam} <strong>{result}</strong>
-              </li>
-            ))}
-          </ul>
-        </article>
-      </div>
+      <article className={`${styles.glass} ${styles.card}`}>
+        <p className={styles.label}>
+          <Icon name="document" />
+          {paper.type} &nbsp;·&nbsp; {paper.date}
+        </p>
+        <h3>{paper.title}</h3>
+        <p className={styles.text}>{paper.text}</p>
+        <a href={paper.url} target="_blank" rel="noopener">
+          {paper.link}
+          <Icon name="arrow" />
+        </a>
+      </article>
     </Sheet>
   );
 }

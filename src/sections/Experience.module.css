@@ -136,11 +136,24 @@
 .card {
   padding: 22px;
   border-radius: 23px;
-  transition: border-color 0.3s;
+  position: relative;
 }
 
-.card:hover {
-  border-color: #94ffc58c;
+/* The brighter border on hover. Fading a separate layer is much cheaper than
+   changing the card's own border, which would redraw the card every frame. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #94ffc56e;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.card:hover::before {
+  opacity: 1;
 }
 
 .card svg {
@@ -286,7 +299,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card::before {
     transition: none;
   }
 }

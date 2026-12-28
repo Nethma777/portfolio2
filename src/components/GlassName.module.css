@@ -1,7 +1,7 @@
 .name {
   position: relative;
   /* The filter in GlassName.tsx makes the glass. The glow is its light on the background. */
-  filter: url(#glass-letters) drop-shadow(0 0 0.2em #4dffb047);
+  filter: url(#glass-letters) drop-shadow(0 0 0.24em #4dffb033);
 }
 
 .plain {
@@ -27,7 +27,6 @@
   --x: 0px;
   --y: 0px;
   --lean: 0;
-  position: relative;
   display: inline-block;
   transform: perspective(5em) translateY(calc(var(--near) * -0.09em)) rotateX(calc(var(--near) * 14deg))
     rotateY(calc(var(--near) * var(--lean) * 32deg)) scale(calc(1 + var(--near) * 0.1));
@@ -36,19 +35,10 @@
   background-image:
     radial-gradient(
       circle 0.9em at calc(50% + var(--x)) calc(50% + var(--y)),
-      rgb(170 255 218 / calc(var(--near) * 0.7)),
+      rgb(170 255 218 / calc(var(--near) * 0.45)),
       transparent
     ),
-    linear-gradient(#c9ffe8a6 20%, #3fbf8a80 52%, #8ff8cbb3 84%);
+    linear-gradient(#d9fff066 20%, #6fe0b14d 52%, #b6ffe066 84%);
   background-clip: text;
   -webkit-background-clip: text;
-}
-
-/* A thin outline keeps the letters sharp and easy to read */
-.letter::after {
-  content: attr(data-letter);
-  position: absolute;
-  inset: 0;
-  -webkit-text-stroke: 0.014em #effff8;
-  opacity: 0.9;
 }

@@ -4,7 +4,7 @@ import styles from './GlassName.module.css';
 
 // The mouse light's strength when the mouse is away. At exactly 0, Chrome paints the letters black.
 const LIGHT_OFF = 0.01;
-const LIGHT_ON = 1.7;
+const LIGHT_ON = 1.2;
 
 // How close the mouse must be to affect a letter, in letter heights
 const REACH = 1.5;
@@ -109,7 +109,7 @@ export default function GlassName({ name, className }: GlassNameProps) {
             {i > 0 && ' '}
             <span className={styles.word}>
               {[...word].map((letter, j) => (
-                <span key={j} className={styles.letter} data-letter={letter}>
+                <span key={j} className={styles.letter} data-letter>
                   {letter}
                 </span>
               ))}
@@ -119,17 +119,21 @@ export default function GlassName({ name, className }: GlassNameProps) {
       </span>
       <svg className={styles.plain} aria-hidden="true">
         <filter id="glass-letters" x="-5%" y="-30%" width="110%" height="160%" colorInterpolationFilters="sRGB">
-          {/* The solid shape of the letters, then a soft copy that acts as their rounded surface */}
-          <feColorMatrix in="SourceAlpha" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 0" result="shape" />
-          <feGaussianBlur in="shape" stdDeviation="2.4" result="surface" />
-          {/* A bright line just inside the edges, like the rim of a thick piece of glass */}
-          <feFlood floodColor="#c4ffe6" />
+          {/* The shape of the letters, with softly rounded corners */}
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -1.3" result="shape" />
+          <feComposite in="SourceGraphic" in2="shape" operator="in" result="glass" />
+          {/* A blurred copy acts as the rounded surface */}
+          <feGaussianBlur in="shape" stdDeviation="3.2" result="surface" />
+          {/* The glass gets gently lighter towards its edges, with no line around it */}
+          <feFlood floodColor="#c4ffe6" floodOpacity="0.55" />
           <feComposite in2="shape" operator="in" />
-          <feComposite in2="surface" operator="out" result="rim" />
-          {/* A fixed light from the top left */}
-          <feSpecularLighting in="surface" surfaceScale="5" specularConstant="1.5" specularExponent="14" lightingColor="#fff">
-            <feDistantLight azimuth="240" elevation="38" />
+          <feComposite in2="surface" operator="out" result="edges" />
+          {/* A soft fixed light from the top left */}
+          <feSpecularLighting in="surface" surfaceScale="5" specularConstant="0.95" specularExponent="16" lightingColor="#fff">
+            <feDistantLight azimuth="240" elevation="42" />
           </feSpecularLighting>
+          <feGaussianBlur stdDeviation="0.7" />
           <feComposite in2="shape" operator="in" result="highlight" />
           {/* The light that follows the mouse */}
           <feSpecularLighting
@@ -144,8 +148,8 @@ export default function GlassName({ name, className }: GlassNameProps) {
           </feSpecularLighting>
           <feComposite in2="shape" operator="in" result="mouse-light" />
           <feMerge>
-            <feMergeNode in="SourceGraphic" />
-            <feMergeNode in="rim" />
+            <feMergeNode in="glass" />
+            <feMergeNode in="edges" />
             <feMergeNode in="highlight" />
             <feMergeNode in="mouse-light" />
           </feMerge>

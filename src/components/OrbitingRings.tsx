@@ -15,6 +15,7 @@ export type Orbit = {
   camera: number; // how far away the visitor is
   thickness: number;
   beadSize: number;
+  brightness: number; // of the rings
 };
 
 // In radians a second. A full circle is about 6.3, so the rings take about half a minute.
@@ -40,7 +41,7 @@ function place({ middle, lean, lookingDown, camera }: Orbit, radius: number, ang
 }
 
 function drawRings(pen: CanvasRenderingContext2D, orbit: Orbit, bead: HTMLImageElement, time: number, front: boolean) {
-  const { rings, thickness, beadSize } = orbit;
+  const { rings, thickness, beadSize, brightness } = orbit;
   rings.forEach(({ radius, start, beads }, index) => {
     const turn = start + time * TURN;
     const points = Array.from({ length: STEPS + 1 }, (_, i) =>
@@ -52,7 +53,7 @@ function drawRings(pen: CanvasRenderingContext2D, orbit: Orbit, bead: HTMLImageE
       if (a.z + b.z > 0 !== front) continue;
       // Bright places travel around the ring, and the front is brighter than the back.
       const shine = (0.5 + 0.5 * Math.cos((i / STEPS) * Math.PI * 4 + time * BEAD_SPEED * 2 + index)) ** 8;
-      const strength = 0.65 + (0.25 * a.z) / radius + 0.4 * shine;
+      const strength = brightness * (0.65 + (0.25 * a.z) / radius + 0.4 * shine);
       const length = Math.hypot(b.x - a.x, b.y - a.y);
       const [x, y] = [(b.y - a.y) / length, (a.x - b.x) / length];
 

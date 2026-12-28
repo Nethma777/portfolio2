@@ -231,23 +231,30 @@ export const education = {
 
 export const achievements = {
   title: 'Achievements',
-  intro: 'Hackathons and coding competitions I took part in',
-  events: "HackX 8.0, PearlHack 2.0, BrainStorm'24, SheCoderess, ACES Coders v11.0",
-  others: [
-    'School prefect and leader of the debate team',
-    'Winner of several English Day competitions',
-    'Active member of the Rotaract and Leo clubs at the University of Moratuwa',
-  ],
+  events: {
+    title: 'Hackathons & coding competitions',
+    list: ['HackX 8.0', 'PearlHack 2.0', 'BrainStorm ’24', 'SheCoderess', 'ACES Coders v11.0'],
+  },
+  community: {
+    title: 'University community',
+    text: 'I was an active member of the',
+    clubs: ['Rotaract Club', 'Leo Club'],
+    place: 'at the University of Moratuwa.',
+  },
 };
 
+// Contact also shows the availability and location from `about`.
 export const contact = {
-  title: ['Write', 'to me'],
+  title: 'Let’s connect.',
+  text: 'Hiring a full-stack engineer or looking for a project collaborator? I’d love to hear from you.',
+  artwork: '/contact-plane.webp',
   email: 'kauminethma@gmail.com',
-  copy: 'Copy my email',
-  copied: 'Email copied',
+  copy: 'Copy email',
+  copied: 'Email copied!',
+  selected: 'Email selected. Copy it manually.',
   links: [
-    { label: 'LinkedIn', url: links.linkedin },
-    { label: 'GitHub', url: links.github },
+    { icon: 'linkedinOutline', label: 'LinkedIn', url: links.linkedin },
+    { icon: 'githubOutline', label: 'GitHub', url: links.github },
   ],
-  references: 'References are available on request.',
-};
+  references: 'References available on request.',
+} as const;

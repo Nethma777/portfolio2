@@ -18,6 +18,7 @@ export const cube: Orbit = {
   camera: 1500,
   thickness: 1,
   beadSize: 58,
+  brightness: 1,
 };
 
 // The graduation cap in Education, with one ring and two beads opposite each other.
@@ -35,4 +36,23 @@ export const cap: Orbit = {
   camera: 4000,
   thickness: 2.2,
   beadSize: 66,
+  brightness: 1,
+};
+
+// The laptop in Achievements. Its ring starts where the ring in the supplied picture was.
+export const laptop: Orbit = {
+  picture: '/achievements-laptop.webp',
+  bead: '/education-bead.webp', // the same glass bead as the cap
+  width: 1611,
+  height: 976,
+  middle: { x: 771, y: 454 },
+  outline:
+    'M425 162 1020 94 1036 100 1050 118 1049 140 1028 240 986 440 983 460 966 482 1000 486 1100 535 1265 615 1275 630 1274 652 1258 670 655 827 615 821 553 764 480 700 418 653 387 622 386 594 394 587 372 571 361 557 362 540 369 432 383 200 390 186Z',
+  rings: [{ radius: 595, start: Math.PI / 2, beads: [1.17, 3.89] }],
+  lean: 0.27,
+  lookingDown: 0.38,
+  camera: 4000,
+  thickness: 2.2,
+  beadSize: 66,
+  brightness: 1.7,
 };

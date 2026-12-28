@@ -20,6 +20,27 @@ const outlines = {
   cycle: <path d="M4 10a8 8 0 0 1 14-4l3 3M21 4v5h-5M20 14a8 8 0 0 1-14 4l-3-3M3 20v-5h5M9 12l2 2 4-4" />,
   document: <path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5" />,
   school: <path d="M2 8 12 2l10 6H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20" />,
+  people: (
+    <>
+      <circle cx="9" cy="7" r="4" />
+      <path d="M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 3a4 4 0 0 1 0 8m1 3q5 1 5 6" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="8" y="8" width="13" height="13" rx="3" />
+      <path d="M15 5V3H5Q3 3 3 5V15H5" />
+    </>
+  ),
+  linkedinOutline: (
+    <>
+      <rect x="2" y="2" width="20" height="20" rx="3" />
+      <path d="M7 10v7M7 6.5v.5M11 10v7m0-4a3 3 0 0 1 6 0v4" />
+    </>
+  ),
+  githubOutline: (
+    <path d="M9 22v-3c-4 1-4-2-6-3m6 3q0-2 1-2.5C3 16 2 10 5 7q-.7-2 0-4 2 0 4 1a15 15 0 0 1 6 0q2-1 4-1 .7 2 0 4c3 3 2 9-5 9.5q1 .5 1 2.5v3" />
+  ),
   shield: <path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6" />,
 };
 

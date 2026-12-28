@@ -1,21 +1,225 @@
-.intro {
-  margin-top: 72px;
-  font-size: 24px;
+/* The same sheet of glass as Education: Arial, always emerald. The bottom padding is
+   58px of space plus the 56px the next section covers. */
+.achievements {
+  min-height: calc(100svh + 56px);
+  padding-bottom: 114px;
+  /* scroll.ts moves --arrived from 0 to 1 while this slides over Education, so
+     Education gets more and more blurred, then disappears. */
+  --arrived: 1;
+  background: rgb(1 13 12 / calc(0.3 + 0.7 * var(--arrived) * var(--arrived)));
+  box-shadow: inset 0 1px 1px #fff5;
+  -webkit-backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  color: #f6fffa;
+  font: 16px/1.5 Arial, sans-serif;
 }
 
+/* The glass is solid now, so there is nothing left to blur */
+.achievements[data-arrived] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The sheet's inner box: the same side margins as About, up to 1300px of content */
+.achievements > :last-child {
+  --side: 6.6%;
+  max-width: none;
+  padding: 0 max(var(--side), 50% - 650px);
+}
+
+.achievements :is(h2, h3) {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+/* Menu links stop 16px above this margin, which leaves the design's 30px under the menu */
+.title {
+  margin: 14px 0 20px;
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+/* No backdrop blur: the lights behind these panels are already soft, so it would not show */
+.glass {
+  border: 1px solid #aafad43d;
+  background: linear-gradient(140deg, #b2fdda0e, #003d2914 55%, #61ecac0c);
+  box-shadow:
+    inset 0 1px 1px #fff3,
+    inset 0 -4px 18px #60ffc30b;
+}
+
+/* ---------- Hackathons and competitions ---------- */
+
+/* See-through, so the lights behind it show */
 .events {
-  margin-top: 18px;
-  font-size: clamp(34px, 5.3vw, 76px);
-  font-weight: 600;
-  line-height: 1.1;
+  position: relative;
+  overflow: hidden;
+  padding: 49px 3.5%;
+  border-color: #baffd95c;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 78% 50%, #104b3799, transparent 45%),
+    linear-gradient(130deg, #10372ba6, #021914a6 62%);
+}
+
+.artwork {
+  position: absolute;
+  top: 1%;
+  right: 1%;
+  width: 43%;
+  height: 99%;
+}
+
+.artwork > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The black behind the laptop is already transparent, so the lights show through */
+.artwork img {
+  mix-blend-mode: screen;
+}
+
+.events h3 {
+  width: 61%;
+  font-size: clamp(27px, 2.45vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.events ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 56%;
+  max-width: 540px;
+  margin: 27px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.events li {
+  padding: 9px 20px;
+  border: 1px solid #a4fcd444;
+  border-radius: 30px;
+  background: linear-gradient(155deg, #a5fbc316, #08543429);
+  color: #d2f9e7;
+  font-size: 17px;
+}
+
+/* ---------- University community ---------- */
+
+.community {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 22px;
+  padding: 32px 3.5%;
+  border-radius: 24px;
+}
+
+.community svg {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 54px;
+  height: 54px;
+  padding: 13px;
+  border: 1px solid #aafad43d;
+  border-radius: 17px;
+  background: linear-gradient(161deg, #88e9b650, #05332377 54%, #74ffc642);
+  box-shadow:
+    inset 0 1px 2px #fffb,
+    inset 0 -2px 9px #83ffba44;
+  color: #bcffdb;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.community h3 {
+  font-size: 24px;
   letter-spacing: -0.025em;
 }
 
-.others {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 32px 56px;
-  margin-top: 88px;
-  font-size: 25px;
-  line-height: 1.4;
+.community p {
+  margin-top: 5px;
+  color: #c4ded3;
+  font-size: 17px;
+}
+
+.community strong {
+  color: #afffd6;
+  font-weight: 500;
+}
+
+@media (max-width: 1050px) {
+  .achievements > :last-child {
+    --side: 4%;
+  }
+
+  .events li {
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 740px) {
+  .title {
+    margin: 7px 0 16px;
+    font-size: clamp(32px, 8vw, 40px);
+  }
+
+  .events,
+  .community {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .artwork {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 160px;
+  }
+
+  .events h3 {
+    width: auto;
+    font-size: 24px;
+  }
+
+  .events ul {
+    gap: 8px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .events li {
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+
+  .community {
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 15px;
+  }
+
+  .community svg {
+    width: 39px;
+    height: 39px;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .community h3 {
+    font-size: 20px;
+  }
+
+  .community p {
+    font-size: 15px;
+  }
 }

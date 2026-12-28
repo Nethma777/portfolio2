@@ -4,7 +4,7 @@ A one-page portfolio. The live link goes on Kaumi's CV, so visitors are recruite
 
 **The design is finished and approved.** `design/reference.html` is a working version of it. Open it in a browser, scroll it, and read its code. The job is to rebuild it as a clean React project that looks and moves the same. Don't redesign it, and don't add sections, icons, cards or decoration.
 
-**Five parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience, Skills, Projects and Education. Each is described in its own part below. Where this file and the reference disagree about them, this file is right.
+**Seven parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience, Skills, Projects, Education, Achievements and Contact. Each is described in its own part below. Where this file and the reference disagree about them, this file is right.
 
 ## Stack
 
@@ -19,7 +19,7 @@ src/
   content.ts        all text and links, so Kaumi can edit them in one place
   theme.ts          the chosen colour: 'emerald' | 'garnet' | 'midnight'
   App.tsx
-  components/       Nav, Sheet, GlassRing, Icon, MovingLights, OrbitingRings (with orbits.ts), Artwork (with rings.ts and artworkShader.ts)
+  components/       Nav, Sheet, Icon, MovingLights, OrbitingRings (with orbits.ts), Artwork (with rings.ts and artworkShader.ts)
   sections/         About, Experience, Skills, Projects, Education, Achievements, Contact
   styles/           tokens.css, global.css
 public/
@@ -29,6 +29,8 @@ public/
   skills-*.webp     the glass cube in Skills and the bead on its rings
   projects-icons.webp  the five glass illustrations in Projects
   education-*.webp  the graduation cap in Education and the bead on its ring
+  achievements-laptop.webp  the glass laptop in Achievements
+  contact-plane.webp  the glass paper airplane in Contact
   fonts/            Funnel Display and Funnel Sans (variable, 300 to 800)
 ```
 
@@ -44,12 +46,11 @@ Deep, dark, elegant, modern. Huge type, a lot of space, one glowing colour, one 
 | `--v` vivid | `#0E9464` | `#C0143F` | `#5A32D6` |
 | `--l` light | `#B9F5DC` | `#FFC4BE` | `#D3CBFF` |
 
-- Text is white. Main buttons are white with `--g` text. `--l` is only for link hover.
-- Sheet colours in order: About (its own dark green), Experience, Skills, Projects and Education (the same dark green, with moving lights), Achievements d, Contact g.
-- Funnel Display for headings and large text, Funnel Sans for reading text. Take sizes, weights and spacing from the reference.
-- Real glass panels appear in only seven places: the menu bar, the opening section's buttons, the Experience panels, the Skills cards, the project buttons and panel, the Education cards, and the LinkedIn and GitHub buttons in Contact.
+- Sheet colours in order: About (its own dark green), Experience, Skills, Projects, Education, Achievements and Contact (the same dark green, with moving lights).
+- Every section uses Arial now. The Funnel fonts are no longer loaded.
+- Real glass panels appear in only eight places: the menu bar, the opening section's buttons, the Experience panels, the Skills cards, the project buttons and panel, the Education cards, the Achievements panels, and the Contact card.
 
-**Never add:** pastel colours, small floating objects, icons (except in the opening section, Experience, Skills, Projects and Education), emoji, gradient text, bento grids, rows of cards (except in Experience, Skills and Education), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
+**Never add:** pastel colours, small floating objects, icons (except in the opening section, Experience, Skills, Projects, Education, Achievements and Contact), emoji, gradient text, bento grids, rows of cards (except in Experience, Skills and Education), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
 
 ## The opening section
 
@@ -96,7 +97,25 @@ Kaumi supplied this design too. It is another sheet of glass in Arial that blurs
 
 - One wide panel for the degree, with the honours and CGPA prominent. Below it, the IEEE paper and the school side by side, stacked below 851px.
 - `education-cap.webp` is decoration, shown with `mix-blend-mode: screen`. It was made from the supplied artwork by taking out its painted ring, adjusting its colours and making its background transparent.
-- `OrbitingRings` draws one glass ring with two beads that turns slowly around the cap. The cap and the cube share this component, and `orbits.ts` holds their sizes.
+- `OrbitingRings` draws one glass ring with two beads that turns slowly around the cap. The cube, the cap and the laptop share this component, and `orbits.ts` holds their sizes.
+
+## The Achievements section
+
+Kaumi supplied this design too. It is another sheet of glass in Arial that blurs the section before it, with `MovingLights roaming` behind it.
+
+- One panel lists the hackathons and coding competitions as text. Don't show a count or suggest any awards.
+- A second panel says Kaumi was a member of the Rotaract and Leo clubs at the University of Moratuwa. No school activities.
+- `achievements-laptop.webp` is decoration, shown with `mix-blend-mode: screen`. It was made from the supplied artwork in the same way as the cap.
+- `OrbitingRings` draws one glass ring with two beads that turns slowly around the laptop. It uses the cap's bead.
+
+## The Contact section
+
+Kaumi supplied this design too. It is another sheet of glass in Arial that blurs the section before it, with `MovingLights roaming` behind it.
+
+- One panel: availability, "Let’s connect.", a `mailto` link, and the copy, LinkedIn and GitHub buttons. The location and references are in the footer.
+- Availability and location come from `about` in `content.ts`, so both sections always match.
+- The copy button says when the email is copied. If the browser blocks copying, it selects the address instead.
+- `contact-plane.webp` is decoration, shown with `mix-blend-mode: screen`. It is the whole supplied picture, trail included, with a transparent background. It floats gently, and the availability dot pulses like the one in About.
 
 ## The glass ring
 
@@ -104,10 +123,10 @@ A Möbius ring, one ribbon whose front and back are the same surface. It is Kaum
 
 - `{colour}-ring-frames.webp`: 16 views in a 4 by 4 grid, each 760 by 760. No longer used on the site.
 - `{colour}-ring-closeup.webp`: no longer used on the site.
-- `{colour}-ring-full.webp`: beside Contact.
+- `{colour}-ring-full.webp`: no longer used on the site.
 - `{colour}-portrait.webp`: a stand-in photo. No longer used on the site.
 
-Load only the chosen colour's images. Preload the opening artwork and lazy-load the rest.
+Preload the opening artwork and lazy-load the rest.
 
 ## Movement
 
@@ -133,7 +152,7 @@ One piece comes later, with a switch in `content.ts`:
 
 ## Quality bar
 
-- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience, Skills, Projects and Education match their own references).
+- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience, Skills, Projects, Education, Achievements and Contact match their own references).
 - No sideways scrolling from 360px to 1920px.
 - Works with keyboard only. Focus is always visible. The project list says which item is selected.
 - Lighthouse on mobile: performance 90+, accessibility 95+.

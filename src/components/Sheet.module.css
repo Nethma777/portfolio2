@@ -19,10 +19,6 @@
   background: var(--s);
 }
 
-.deep {
-  background: var(--d);
-}
-
 @media (max-width: 860px) {
   .sheet {
     padding: 88px 0 136px;

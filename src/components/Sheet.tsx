@@ -3,7 +3,7 @@ import styles from './Sheet.module.css';
 
 type SheetProps = {
   id: string;
-  color: 'ground' | 'dark' | 'deep';
+  color: 'ground' | 'dark';
   background?: ReactNode;
   /** Keeps the content at full strength while the next section slides over it */
   staysClear?: boolean;

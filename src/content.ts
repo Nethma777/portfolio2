@@ -75,22 +75,63 @@ export const experience = {
   ],
 } as const;
 
+// Each group's `filter` is the button that shows it. The first button shows everything.
 export const skills = {
   title: 'Skills',
+  filters: ['All', 'Development', 'Data', 'Tools & practices'],
+  cube: '/skills-cube-only.webp',
+  bead: '/skills-bead.webp',
   groups: [
-    { name: 'Languages', list: 'JavaScript, TypeScript, Python, Java, PHP, C' },
-    { name: 'Frontend', list: 'React, React Native, Angular, HTML5, CSS3, Bootstrap, UI/UX design' },
-    { name: 'Backend', list: 'Node.js, Express.js, Laravel, REST APIs, microservices' },
-    { name: 'Databases', list: 'MySQL, MSSQL, MongoDB, database design' },
-    { name: 'Cloud and tools', list: 'AWS, Docker, Git, Jira' },
     {
-      name: 'Data and machine learning',
-      list: 'Scikit-learn, Statsmodels, XGBoost, Random Forest, GeoPandas',
+      icon: 'code',
+      name: 'Languages',
+      filter: 'Development',
+      list: ['JavaScript', 'TypeScript', 'Python', 'Java', 'PHP', 'C'],
     },
-    { name: 'Enterprise platforms', list: 'Salesforce, Boomi' },
-    { name: 'Ways of working', list: 'Agile and Scrum, SDLC, object-oriented programming' },
+    {
+      icon: 'window',
+      name: 'Frontend & mobile',
+      filter: 'Development',
+      list: ['React', 'React Native', 'Angular', 'HTML5', 'CSS3', 'Bootstrap', 'UI/UX design'],
+    },
+    {
+      icon: 'server',
+      name: 'Backend & APIs',
+      filter: 'Development',
+      list: ['Node.js', 'Express.js', 'Laravel', 'REST APIs', 'Microservices'],
+    },
+    {
+      icon: 'database',
+      name: 'Databases',
+      filter: 'Data',
+      list: ['MySQL', 'SQL Server (MSSQL)', 'MongoDB', 'Database design'],
+    },
+    {
+      icon: 'chart',
+      name: 'Data & machine learning',
+      filter: 'Data',
+      list: ['scikit-learn', 'Statsmodels', 'XGBoost', 'Random Forest', 'GeoPandas'],
+    },
+    {
+      icon: 'cloud',
+      name: 'Cloud & tools',
+      filter: 'Tools & practices',
+      list: ['AWS', 'Docker', 'Git', 'Jira'],
+    },
+    {
+      icon: 'workflow',
+      name: 'Enterprise platforms',
+      filter: 'Tools & practices',
+      list: ['Salesforce', 'Boomi'],
+    },
+    {
+      icon: 'cycle',
+      name: 'Engineering practices',
+      filter: 'Tools & practices',
+      list: ['Agile', 'Scrum', 'SDLC', 'Object-oriented programming'],
+    },
   ],
-};
+} as const;
 
 export const projects = {
   title: 'Projects',

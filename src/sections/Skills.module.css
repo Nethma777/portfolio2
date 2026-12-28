@@ -1,23 +1,286 @@
-.rows {
-  margin-top: 72px;
+/* The same sheet of glass as Experience: Arial, always emerald. The bottom padding
+   is 58px of space plus the 56px the next section covers. The minimum height keeps
+   the sheet as tall as the screen when a filter leaves only a few cards. */
+.skills {
+  min-height: calc(100svh + 56px);
+  padding-bottom: 114px;
+  /* scroll.ts moves --arrived from 0 to 1 while this slides over Experience, so
+     Experience gets more and more blurred, then disappears. */
+  --arrived: 1;
+  background: rgb(1 13 12 / calc(0.3 + 0.7 * var(--arrived) * var(--arrived)));
+  box-shadow: inset 0 1px 1px #fff5;
+  -webkit-backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  backdrop-filter: blur(calc(8px + 32px * var(--arrived)));
+  color: #f6fffa;
+  font: 16px/1.5 Arial, sans-serif;
 }
 
-.row {
-  --columns: minmax(0, 300px) minmax(0, 1fr);
-  --gap: 10px 48px;
-  align-items: baseline;
-  padding: 28px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+/* The glass is solid now, so there is nothing left to blur */
+.skills[data-arrived] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-.name {
-  font-size: 23px;
-  letter-spacing: -0.01em;
+/* The sheet's inner box: the same side margins as About, up to 1300px of content */
+.skills > :last-child {
+  --side: 6.6%;
+  max-width: none;
+  padding: 0 max(var(--side), 50% - 650px);
 }
 
-.list {
-  font-size: clamp(26px, 2.9vw, 42px);
+/* Menu links stop 16px above this margin, which leaves the design's 36px under the menu */
+.layout {
+  position: relative;
+  margin-top: 20px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.top h2 {
+  font-family: inherit;
+  font-size: clamp(38px, 4vw, 62px);
   font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.filters button {
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background: none;
+  color: #bad1c9;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filters button:hover,
+.filters button[aria-pressed='true'] {
+  border-color: #99feca55;
+  background: #70ffbd13;
+  color: #ccffe8;
+}
+
+.filters button:focus-visible {
+  outline: 2px solid #baffde;
+  outline-offset: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* No backdrop blur: the lights behind the cards are already soft, so it would not show */
+.card {
+  padding: 23px 24px 25px;
+  border: 1px solid #aafad43d;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #9dffd315, transparent 65%), #00261e47;
+  box-shadow:
+    inset 0 1px 1px #fff3,
+    inset 0 -4px 18px #60ffc30b;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+
+.card:hover {
+  border-color: #8afbc480;
+  background-color: #0c422f70;
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
   letter-spacing: -0.025em;
+}
+
+.card svg {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid #aafad43d;
+  border-radius: 13px;
+  background: linear-gradient(161deg, #88e9b650, #05332377 54%, #74ffc642);
+  box-shadow:
+    inset 0 1px 2px #fffb,
+    inset 0 -2px 9px #83ffba44;
+  color: #baffdf;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card li {
+  padding: 5px 12px;
+  border: 1px solid #9defcb28;
+  border-radius: 28px;
+  background: #86dfb50b;
+  color: #def4eb;
+  font-size: 14px;
+}
+
+/* The middle of the grid. The cards flow around it. */
+.artwork {
+  position: relative;
+  grid-area: 2 / 2;
+  min-height: 180px;
+}
+
+/* The picture's black background is already transparent, so the lights show behind it */
+.artwork img,
+.artwork canvas {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 118%;
+  object-fit: contain;
+}
+
+.artwork img {
+  mix-blend-mode: screen;
+}
+
+/* With a filter on, the cards need the middle of the grid */
+@media (min-width: 981px) {
+  .filtered {
+    display: none;
+  }
+}
+
+@media (max-width: 1160px) {
+  .skills > :last-child {
+    --side: 4%;
+  }
+
+  .grid {
+    gap: 13px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .card li {
+    padding: 4px 9px;
+  }
+}
+
+/* The artwork moves beside the heading */
+@media (max-width: 980px) {
+  .layout {
+    margin-top: 8px;
+  }
+
+  .top {
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+  }
+
+  .filters {
+    max-width: calc(100% - 150px);
+  }
+
+  .filters button {
+    padding: 7px 10px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artwork {
+    position: absolute;
+    top: -12px;
+    right: 0;
+    width: 170px;
+    height: 100px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 710px) {
+  .top {
+    gap: 22px;
+    margin-bottom: 16px;
+  }
+
+  .filters {
+    gap: 1px;
+    max-width: none;
+  }
+
+  .filters button {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card ul {
+    margin-top: 15px;
+  }
+
+  .artwork {
+    top: -20px;
+    right: 6px;
+    width: 124px;
+    height: 78px;
+  }
+}
+
+@media (max-width: 410px) {
+  .filters button {
+    padding: 6px 5px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 }

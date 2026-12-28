@@ -5,7 +5,8 @@ import styles from './MovingLights.module.css';
 // Soft lights behind a section's content. CSS makes them drift, and this code
 // moves them when the mouse is over the section: one follows the mouse, the
 // others lean towards it. The CSS transition makes every move ease into place.
-export default function MovingLights() {
+// `roaming` lights start around the middle and travel further on their own.
+export default function MovingLights({ roaming = false }) {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function MovingLights() {
   }, []);
 
   return (
-    <div ref={box} className={styles.lights} aria-hidden="true">
+    <div ref={box} className={`${styles.lights} ${roaming ? styles.roaming : ''}`} aria-hidden="true">
       <div className={`${styles.light} ${styles.right}`} />
       <div className={`${styles.light} ${styles.left}`} />
       <div className={`${styles.light} ${styles.middle}`} />

@@ -55,6 +55,7 @@ function measureSheets(main: HTMLElement) {
 }
 
 // Each section stays in place, shrinks and fades while the next one slides over it.
+// A section marked data-stays-clear does not fade.
 function layOutSheets(main: HTMLElement) {
   const sheets = measureSheets(main);
   sheets.forEach(({ element, stickyTop, stuckAt }, i) => {
@@ -66,8 +67,8 @@ function layOutSheets(main: HTMLElement) {
     const covered = prefersStill() ? 0 : clamp((scrollY - stuckAt) / (next.start - stuckAt), 0, 1);
     const content = element.lastElementChild as HTMLElement;
     content.style.transform = covered ? `translateY(${-70 * covered}px) scale(${1 - 0.06 * covered})` : '';
-    content.style.opacity = covered ? `${1 - 0.75 * covered}` : '';
-    // Tells the next section how far it has arrived. Experience frosts its glass with this.
+    content.style.opacity = covered && !element.dataset.staysClear ? `${1 - 0.75 * covered}` : '';
+    // Tells the next section how far it has arrived. Experience and Skills frost their glass with this.
     const arrived = prefersStill() ? 1 : covered;
     next.element.style.setProperty('--arrived', `${arrived}`);
     next.element.toggleAttribute('data-arrived', arrived === 1);

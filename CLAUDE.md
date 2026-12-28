@@ -4,7 +4,7 @@ A one-page portfolio. The live link goes on Kaumi's CV, so visitors are recruite
 
 **The design is finished and approved.** `design/reference.html` is a working version of it. Open it in a browser, scroll it, and read its code. The job is to rebuild it as a clean React project that looks and moves the same. Don't redesign it, and don't add sections, icons, cards or decoration.
 
-**Two parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience. They are described under "The opening section" and "The Experience section" below. Where this file and the reference disagree about them, this file is right.
+**Three parts have changed since then:** Kaumi replaced the hero and About sections with one new opening section, and redesigned Experience and Skills. They are described under "The opening section", "The Experience section" and "The Skills section" below. Where this file and the reference disagree about them, this file is right.
 
 ## Stack
 
@@ -19,13 +19,14 @@ src/
   content.ts        all text and links, so Kaumi can edit them in one place
   theme.ts          the chosen colour: 'emerald' | 'garnet' | 'midnight'
   App.tsx
-  components/       Nav, Sheet, GlassRing, Icon, MovingLights, Artwork (with rings.ts and artworkShader.ts)
+  components/       Nav, Sheet, GlassRing, Icon, MovingLights, OrbitingCube, Artwork (with rings.ts and artworkShader.ts)
   sections/         About, Experience, Skills, Projects, Education, Achievements, Contact
   styles/           tokens.css, global.css
 public/
   glass/            pre-rendered glass images, three colours
   kaumi*.webp       the opening artwork and its layers
   experience-stack.webp  the glass stack in Experience
+  skills-*.webp     the glass cube in Skills and the bead on its rings
   fonts/            Funnel Display and Funnel Sans (variable, 300 to 800)
 ```
 
@@ -42,11 +43,11 @@ Deep, dark, elegant, modern. Huge type, a lot of space, one glowing colour, one 
 | `--l` light | `#B9F5DC` | `#FFC4BE` | `#D3CBFF` |
 
 - Text is white. Main buttons are white with `--g` text. `--l` is only for link hover.
-- Sheet colours in order: About (its own dark green), Experience (the same dark green, with moving lights), Skills d, Projects g, Education s, Achievements d, Contact g.
+- Sheet colours in order: About (its own dark green), Experience and Skills (the same dark green, with moving lights), Projects g, Education s, Achievements d, Contact g.
 - Funnel Display for headings and large text, Funnel Sans for reading text. Take sizes, weights and spacing from the reference.
-- Real glass panels appear in only five places: the menu bar, the opening section's buttons, the Experience panels, the project panel, and the LinkedIn and GitHub buttons in Contact.
+- Real glass panels appear in only six places: the menu bar, the opening section's buttons, the Experience panels, the Skills cards, the project panel, and the LinkedIn and GitHub buttons in Contact.
 
-**Never add:** pastel colours, small floating objects, icons (except in the opening section and Experience), emoji, gradient text, bento grids, rows of cards (except the four in Experience), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
+**Never add:** pastel colours, small floating objects, icons (except in the opening section, Experience and Skills), emoji, gradient text, bento grids, rows of cards (except in Experience and Skills), numbered labels like 01 / 02, small all-caps labels, skill percentage bars, typewriter text, or fade-up on every section.
 
 ## The opening section
 
@@ -68,6 +69,17 @@ The design is `experience-glass/index.html`, with screenshots at 1440 and 390 be
 - `MovingLights` drift behind the panels. One light follows the mouse and the others lean towards it. With reduced motion they stay still.
 - Leave out dates, client and project names, project counts and specific technology names.
 
+## The Skills section
+
+Kaumi supplied this design too. Like Experience, it is a sheet of glass in Arial that blurs the section before it, with moving lights behind the cards.
+
+- Eight cards with every skill as text: three columns on wide screens, two on tablets, one on phones.
+- Four filter buttons (All, Development, Data, Tools & practices) that say which one is pressed. All is on at first.
+- The glass cube is decoration: in the middle of the grid with All, beside the heading below 981px. Its colours are already adjusted, so it needs no CSS filter.
+- `OrbitingCube` draws two glass rings with three beads that turn slowly around the cube, using `skills-cube-only.webp` and `skills-bead.webp`. Both were made from `skills-cube.webp`, the original picture with painted rings, which is no longer shown.
+- Skills never fade: not when pointing at a card, and not while Projects slides over (`staysClear` on `Sheet`).
+- `MovingLights roaming` makes the lights travel further on their own.
+
 ## The glass ring
 
 A Möbius ring, one ribbon whose front and back are the same surface. It is Kaumi's full-stack idea: front end and back end as one continuous piece.
@@ -84,7 +96,7 @@ Load only the chosen colour's images. Preload the opening artwork and lazy-load 
 1. **Sliding sheets.** Each section is `position: sticky` with a rounded top and slides over the one before. The covered section shrinks slightly and fades. A section taller than the screen scrolls to its end first.
 2. **Rings** rotate around the figure, faster while the mouse is over the artwork.
 3. **Artwork** turns towards the mouse.
-4. **Skills rows:** pointing at one dims the others. Experience cards only brighten their border.
+4. **Experience and Skills cards:** pointing at one brightens its border. Nothing dims.
 5. **Projects:** clicking a name changes the glass panel.
 
 Sticky sections break normal `#` links, so menu clicks need the calculated scroll position used in the reference.
@@ -103,7 +115,7 @@ One piece comes later, with a switch in `content.ts`:
 
 ## Quality bar
 
-- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience matches its own reference).
+- Matches the reference side by side at 1440x900, 1280x800 and 390x844 (Experience and Skills match their own references).
 - No sideways scrolling from 360px to 1920px.
 - Works with keyboard only. Focus is always visible. The project list says which item is selected.
 - Lighthouse on mobile: performance 90+, accessibility 95+.

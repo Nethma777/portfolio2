@@ -59,6 +59,52 @@
   }
 }
 
+/* Skills: one light behind the central artwork, two that cross the whole section */
+.roaming .light {
+  animation-name: roam;
+  /* Nearly even speed, so the lights never seem to stop */
+  animation-timing-function: cubic-bezier(0.4, 0.25, 0.6, 0.75);
+}
+
+.roaming .right {
+  --size: max(620px, 52vw);
+  --color: #0a8a5fb8;
+  --time: 9s;
+  top: 52%;
+  left: 52%;
+}
+
+.roaming .left {
+  --size: max(560px, 46vw);
+  --color: #0c7a5ab0;
+  --time: 11s;
+  top: 74%;
+  left: 18%;
+}
+
+.roaming .middle {
+  --size: max(460px, 34vw);
+  --color: #1fa87680;
+  --time: 8s;
+  top: 30%;
+  left: 78%;
+}
+
+@keyframes roam {
+  from {
+    transform: translate(-34%, -22%) scale(0.9);
+  }
+  35% {
+    transform: translate(8%, 26%) scale(1.12);
+  }
+  70% {
+    transform: translate(36%, 4%) scale(0.95);
+  }
+  to {
+    transform: translate(20%, -30%) scale(1.08);
+  }
+}
+
 /* The light that follows the mouse */
 .mouse {
   position: absolute;
@@ -79,7 +125,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .light {
+  .light,
+  .roaming .light {
     translate: none;
     animation: none;
   }
